@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview prep sample</title>
+<meta name="claude:search" content="A sample interview prep page from a learning workflow: a backend payments engineer role at a fictional company. It shows the job description to CV match matrix, a day-by-day prep plan, a STAR story bank with listening and shadowing, flashcard questions, mock interviews with an AI interviewer and a timer, a system design diagram, questions to ask and a final-day checklist. English and Arabic.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css"></head><body>
+<nav class="fbar" aria-label="Features bar"><div class="fin">
+<a class="brand" href="../index.html" data-en="Interview prep" data-ar="تحضير الإنترفيو"></a><a class="fb" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H5v-9"/></svg><span class="lb" data-en="Roadmap" data-ar="الخريطة"></span></a><button class="fb" id="b-toc" aria-expanded="false" aria-controls="p-toc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="lb" data-en="Contents" data-ar="المحتويات"></span></button>
+<button class="fb" id="b-lang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="b-lang-t"></span></button>
+<button class="fb" id="b-style" aria-expanded="false" aria-controls="p-style"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.5" fill="currentColor"/><circle cx="12" cy="7.5" r="1.5" fill="currentColor"/><circle cx="15.5" cy="10" r="1.5" fill="currentColor"/></svg><span class="lb" data-en="Style" data-ar="الشكل"></span></button>
+<button class="fb" id="b-learn" aria-expanded="false" aria-controls="p-learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span id="b-learn-t"></span></button>
+<button class="fb play" id="b-listen"><svg viewBox="0 0 24 24" fill="currentColor"><path id="b-listen-i" d="M8 5v14l11-7z"/></svg><span id="b-listen-t"></span></button>
+<button class="fb" id="b-tutor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="lb" data-en="Tutor" data-ar="المدرّس"></span></button>
+<button class="fb on" id="b-tap" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11V5a2 2 0 014 0v6m0-2a2 2 0 014 0v2m-4-2v2m4 0a2 2 0 014 0v3a7 7 0 01-7 7h-1a6 6 0 01-5-3l-3-5a2 2 0 013-2l2 2"/></svg><span class="lb" data-en="Tap to learn" data-ar="اضغط واتعلم"></span></button><button class="fb" id="b-dl" aria-expanded="false" aria-controls="p-dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span class="lb" data-en="Download" data-ar="تنزيل"></span></button><button class="fb" id="b-set" aria-expanded="false" aria-controls="p-set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span class="lb" data-en="Settings" data-ar="الإعدادات"></span></button></div><div class="prog" id="prog"></div></nav>
+<div class="pop" id="p-toc" role="dialog" aria-label="Contents"><h3 data-en="Contents" data-ar="المحتويات"></h3><div class="plist" id="ptoc"></div></div>
+<div class="pop" id="p-style" role="dialog" aria-label="Style"><h3 data-en="Colors" data-ar="الألوان"></h3><div class="sw" id="sw"></div><h3 data-en="Mode" data-ar="الوضع"></h3><div class="seg" id="mode"></div><h3 data-en="Text size" data-ar="حجم الخط"></h3><div class="seg" id="size"><button data-s="0.9">A−</button><button data-s="1">A</button><button data-s="1.15">A+</button></div></div>
+<div class="pop" id="p-dl" role="dialog" aria-label="Download"><h3 data-en="Download" data-ar="تنزيل"></h3><div class="plist"><a href="#" data-site-dl data-en="The whole site as one HTML file (works offline)" data-ar="الموقع كله في ملف HTML واحد (بيشتغل من غير نت)"></a></div><p class="credit" data-en="Every page, diagram, the toolkit and the Tutor are inside the one file. Open it in Chrome or Edge." data-ar="كل الصفحات والرسومات والأدوات والمدرّس جوه الملف الواحد. افتحه في Chrome أو Edge."></p></div>
+<div class="pop" id="p-set" role="dialog" aria-label="Settings"><h3 data-en="Settings" data-ar="الإعدادات"></h3><p id="set-mode" class="credit"></p><div id="set-key"><label class="fl"><span data-en="Claude API key (only for the downloaded file)" data-ar="Claude API key (للملف المتنزل بس)"></span><input id="apikey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label><p class="credit" data-en="Stored only in this browser, never inside the file. Get one at console.anthropic.com; usage is billed to your API account." data-ar="بيتخزن في المتصفح ده بس، عمره ما بيدخل جوه الملف. تجيبه من console.anthropic.com؛ والاستخدام على حساب الـ API بتاعك."></p><div class="row"><button class="btn pri" id="set-save" data-en="Save" data-ar="حفظ"></button><button class="btn" id="set-clear" data-en="Remove key" data-ar="امسح الـ key"></button></div></div></div>
+<div class="pop" id="p-learn" role="dialog" aria-label="Learning language"><h3 data-en="The language you are practicing" data-ar="اللغة اللي بتتمرن عليها"></h3><p class="credit" data-en="This does not translate the page (use the Page button for English or Arabic). It sets the language for translations, the Tutor, the Language corner and the practice card." data-ar="ده مش بيترجم الصفحة (زرار الصفحة للإنجليزي والعربي). ده بيحدد لغة الترجمة والمدرّس وركن اللغة وكارت التمرين."></p><div class="learn-opt" id="learnsel"></div></div>
+<style>
+.in{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.plan{list-style:none;padding:0;display:grid;gap:8px}.plan li{background:var(--paper);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start}.plan input{width:20px;height:20px;margin-top:3px}
+.story b{color:var(--acc2)}.qa .card{cursor:pointer}.qa .ans{display:none;margin-top:8px;color:var(--soft)}.qa .card.open .ans{display:block}
+.mock .btn{min-width:150px}
+</style>
+<header class="band"><div class="wrap">
+<span class="tag" data-en="Interview prep · sample" data-ar="تحضير إنترفيو · مثال"></span>
+<h1 data-read data-en="Backend engineer, Payments at Paylane" data-ar="Backend engineer, Payments في Paylane"></h1>
+<p class="lede" data-read data-en="Paylane is a fictional company and this CV is invented, to show what the interview prep skill builds from your real job description and CV." data-ar="Paylane شركة وهمية والـ CV ده متألف، علشان نوري اللي الـ skill بتعمله من الـ job description والـ CV الحقيقيين بتوعك."></p>
+<div class="in"><span class="chip ok" data-en="Job description ✓" data-ar="Job description ✓"></span><span class="chip ok" data-en="CV ✓" data-ar="CV ✓"></span><span class="chip mid" data-en="Interview in 10 days" data-ar="الإنترفيو بعد 10 أيام"></span><span class="chip mid" data-en="Language: English" data-ar="اللغة: إنجليزي"></span></div>
+<p class="hint" data-en="Tip: open the Tutor and pick a round for a mock interview with a timer." data-ar="نصيحة: افتح المدرّس واختار جولة علشان تعمل mock interview بتايمر."></p>
+</div></header>
+<section class="band paper" id="match"><div class="wrap">
+<h2 data-read data-en="Job description vs your CV" data-ar="الـ job description قصاد الـ CV بتاعك"></h2>
+<div class="scroll"><table class="t"><thead><tr><th data-en="Requirement" data-ar="المطلوب"></th><th data-en="Your evidence" data-ar="الدليل عندك"></th><th data-en="Match" data-ar="التطابق"></th><th data-en="How to present it" data-ar="إزاي تقدمه"></th></tr></thead><tbody id="mt"></tbody></table></div>
+</div></section>
+<section class="band" id="plan"><div class="wrap">
+<h2 data-read data-en="Your 10-day plan" data-ar="خطة الـ 10 أيام"></h2>
+<ul class="plan" id="pl"></ul>
+</div></section>
+<section class="band paper" id="stories"><div class="wrap">
+<h2 data-read data-en="Story bank" data-ar="بنك القصص"></h2>
+<p data-en="STAR stories built from your CV. Listen to them, then shadow or rehearse them out loud." data-ar="قصص STAR مبنية من الـ CV بتاعك. اسمعها، وبعدين قلّدها أو اتمرن عليها بصوت عالي."></p>
+<div class="grid" id="st"></div>
+</div></section>
+<section class="band qa" id="questions"><div class="wrap">
+<h2 data-read data-en="Likely questions" data-ar="الأسئلة المتوقعة"></h2>
+<p data-en="Tap a card to see what a strong answer includes." data-ar="اضغط على أي كارت علشان تشوف الإجابة القوية فيها إيه."></p>
+<div class="grid" id="qs"></div>
+</div></section>
+<section class="band paper mock" id="mock"><div class="wrap">
+<h2 data-read data-en="Mock interview" data-ar="Mock interview"></h2>
+<p data-en="The Tutor plays the interviewer, one question at a time, with follow-ups and a score for every answer. Answer by typing or with the mic." data-ar="المدرّس بيلعب دور اللي بيعمل الإنترفيو، سؤال واحد كل مرة، مع أسئلة متابعة ودرجة لكل إجابة. جاوب بالكتابة أو بالمايك."></p>
+<div class="row" id="mk"></div>
+</div></section>
+<section class="band" id="design"><div class="wrap">
+<h2 data-read data-en="System design board" data-ar="لوحة الـ system design"></h2>
+<p data-read data-en="Practice design: the approval flow you will likely be asked to extend with idempotency and limits." data-ar="تمرين تصميم: مسار الموافقة اللي غالباً هيطلبوا منك تطوره بالـ idempotency والحدود."></p>
+<div class="dia"><iframe id="dia" title="Design diagram" loading="lazy"></iframe></div>
+</div></section>
+<section class="band paper" id="final"><div class="wrap">
+<h2 data-read data-en="Questions to ask them, and the final day" data-ar="أسئلة تسألهالهم، واليوم الأخير"></h2>
+<div class="grid"><div class="card"><h3 data-en="Ask the interviewers" data-ar="اسأل اللي بيعملوا الإنترفيو"></h3><ul><li data-en="How do you handle idempotency across services today?" data-ar="بتعملوا الـ idempotency بين الـ services إزاي دلوقتي؟"></li><li data-en="What does on-call look like for the payments team?" data-ar="الـ on-call شكله إيه في فريق الـ payments؟"></li><li data-en="What would success look like in my first 90 days?" data-ar="النجاح هيبقى شكله إيه في أول 90 يوم ليا؟"></li></ul></div>
+<div class="card"><h3 data-en="Final-day checklist" data-ar="قايمة اليوم الأخير"></h3><ul><li data-en="Test the camera, mic and the coding tool link." data-ar="جرّب الكاميرا والمايك ولينك أداة الكود."></li><li data-en="Re-read your 3 strongest stories." data-ar="اقرا تاني أقوى 3 قصص عندك."></li><li data-en="Sleep well. Before you start, take three slow breaths." data-ar="نام كويس. وقبل ما تبدأ، خد تلات أنفاس بطيئة."></li></ul></div></div>
+</div></section>
+<script>window.SITE_ROOT='../';</script>
+<script src="../shared/fallback.js"></script>
+<script src="../shared/bar.js"></script>
+<script src="../shared/site.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),H=HUB,L=H.L,esc=H.esc;
+const MT=[["Java or Go backend services in production","2 years of Java payment services","ok","Lead with the refund service you built"],
+["Idempotency and exactly-once payment flows","Built idempotency keys for refunds","ok","Use the duplicate-refund incident story"],
+["Kafka or other event streaming","Consumed events, never ran Kafka","mid","Say what you used, then show you know partitions and offsets"],
+["PostgreSQL performance and transactions","Wrote queries, little tuning","mid","Prepare one EXPLAIN ANALYZE example"],
+["Distributed systems design","No design ownership yet","bad","Study Section 8 and practice two designs"],
+["Mentoring and code reviews","Reviewed juniors' pull requests","ok","Give a concrete review that prevented a bug"]];
+const MA=[["Backend services بـ Java أو Go في الإنتاج","سنتين Java payment services","استخدم خدمة الـ refund اللي بنيتها"],["الـ idempotency والـ exactly-once","عملت idempotency keys للـ refunds","احكي قصة الـ refund المتكرر"],["Kafka أو event streaming","استهلكت events بس","قول استخدمت إيه، ووري إنك فاهم الـ partitions والـ offsets"],["أداء PostgreSQL والـ transactions","كتبت queries، tuning قليل","حضّر مثال EXPLAIN ANALYZE واحد"],["تصميم الأنظمة الموزعة","لسه مملكتش تصميم","ذاكر القسم 8 واتمرن على تصميمين"],["الـ mentoring والـ code reviews","راجعت pull requests للـ juniors","احكي review منع bug"]];
+const PL=[["Day 1-2: Section 8 basics: idempotency, outbox, sagas","start topic: 8. Distributed systems > FinTech Core Engineering"],["Day 3: Kafka partitions, offsets, consumer groups","start topic: 8. Distributed systems > Messaging & Event Streaming"],["Day 4: PostgreSQL EXPLAIN ANALYZE and MVCC","start topic: 6. Database internals > Transactions & Concurrency Control"],["Day 5: mock: behavioral, rehearse 3 stories",""],["Day 6-7: two system designs: refunds and a ledger","mock: system design"],["Day 8: mock: coding (timer, talk aloud)",""],["Day 9: mock: full loop, then fix the top 3 gaps","mock: full loop"],["Day 10: light review, final-day checklist",""]];
+const PLA=["اليوم 1-2: أساسيات القسم 8: idempotency و outbox و sagas","اليوم 3: الـ partitions والـ offsets والـ consumer groups في Kafka","اليوم 4: EXPLAIN ANALYZE و MVCC في PostgreSQL","اليوم 5: mock behavioral واتمرن على 3 قصص","اليوم 6-7: تصميمين: refunds و ledger","اليوم 8: mock coding (تايمر واتكلم وإنت بتفكر)","اليوم 9: mock full loop وصلّح أكبر 3 فجوات","اليوم 10: مراجعة خفيفة وقايمة اليوم الأخير"];
+const ST=[["Duplicate refunds in production","A retry storm created duplicate refunds for 40 orders.","I owned the fix as the refunds engineer on call.","I added idempotency keys stored with the refund in one transaction, and a reconciliation report.","Zero duplicates in 6 months; finance stopped manual checks."],
+["Disagreeing on a design","My lead wanted synchronous calls to the ledger.","I had to keep checkout latency under 300 ms.","I measured both options and proposed an outbox with a 2-second SLO for ledger entries.","We shipped the outbox; p99 checkout latency dropped 35%."],
+["A mistake I made","I deployed a migration that locked the payments table for 4 minutes.","I had to restore service and prevent repeats.","I rolled back, then split it into expand-and-contract steps and added a lock timeout check to CI.","No locking migrations since; the CI check caught two more."]];
+const QS=[["Walk me through a payment from click to settlement.","Authorization vs capture vs settlement, the parties (merchant, PSP, network, issuer), where idempotency and reconciliation sit."],
+["How would you make a refund API idempotent?","Idempotency key stored in the same transaction as the refund, return the first result for repeats, key scope and expiry, concurrent duplicates with a unique constraint or row lock."],
+["What is the transactional outbox and why use it?","Write the event to an outbox table in the same DB transaction; a relay publishes it. Avoids the dual-write problem; consumers must be idempotent."],
+["Tell me about a time you disagreed with your lead.","STAR: the data you gathered, how you proposed an alternative, the outcome, what you learned. Stay respectful."],
+["How do you find a slow query?","EXPLAIN ANALYZE, look at actual vs estimated rows, scans vs index use, missing or unused indexes, statistics, then measure again."],
+["Design a ledger for a wallet product.","Double-entry, immutable journal entries, balances derived or cached with locking, idempotent posting, reconciliation, audit trail."]];
+function render(){
+ $('mt').innerHTML=MT.map((r,i)=>`<tr><td data-read>${esc(L(r[0],MA[i][0]))}</td><td>${esc(L(r[1],MA[i][1]))}</td><td><span class="chip ${r[2]}">${esc(r[2]==='ok'?L('Strong','قوي'):r[2]==='mid'?L('Partial','جزئي'):L('Missing','ناقص'))}</span></td><td>${esc(L(r[3],MA[i][2]))}</td></tr>`).join('');
+ let tk={};try{tk=JSON.parse(H.LS.get('iv-plan','{}'))||{}}catch(e){}
+ $('pl').innerHTML=PL.map((d,i)=>`<li><input type="checkbox" data-d="${i}" ${tk[i]?'checked':''} aria-label="done"><div><div data-read>${esc(L(d[0],PLA[i]))}</div>${d[1]?`<code class="cmd">${esc(d[1])}</code>`:''}</div></li>`).join('');
+ $('st').innerHTML=ST.map((s,i)=>`<div class="card story"><h3 data-read class="ltr" dir="ltr">${esc(s[0])}</h3>${['S','T','A','R'].map((k,j)=>`<p class="ltr" dir="ltr"><b>${k}</b> ${esc(s[j+1])}</p>`).join('')}<div class="row"><button class="btn" data-say="${i}">▶ ${esc(L('Listen','استمع'))}</button><button class="btn" data-sh="${i}">${esc(L('Shadow it','قلّد النطق'))}</button><button class="btn pri" data-rh="${i}">${esc(L('Rehearse with the Tutor','اتمرن مع المدرّس'))}</button></div></div>`).join('');
+ $('qs').innerHTML=QS.map(q=>`<div class="card" data-tk-skip><b class="ltr" dir="ltr">${esc(q[0])}</b><div class="ans ltr" dir="ltr">${esc(q[1])}</div></div>`).join('');
+ $('mk').innerHTML=[['recruiter','Recruiter screen','مكالمة الـ recruiter'],['behavioral','Behavioral','Behavioral'],['technical','Technical deep dive','تعمق تقني'],['design','System design','System design'],['coding','Coding','Coding']].map(m=>`<button class="btn pri" data-mk="${m[0]}">${esc(L(m[1],m[2]))}</button>`).join('');
+ SITE.frame($('dia'),`../diagrams/approval-${H.lang}.html`);
+ $('ptoc').innerHTML=[['match','Job description vs CV','الـ JD قصاد الـ CV'],['plan','10-day plan','خطة 10 أيام'],['stories','Story bank','بنك القصص'],['questions','Likely questions','الأسئلة المتوقعة'],['mock','Mock interview','Mock interview'],['design','System design','System design'],['final','Questions and final day','الأسئلة واليوم الأخير']].map(x=>`<a href="#${x[0]}">${esc(L(x[1],x[2]))}</a>`).join('');
+}
+document.addEventListener('change',e=>{const c=e.target.closest('[data-d]');if(c){let tk={};try{tk=JSON.parse(H.LS.get('iv-plan','{}'))||{}}catch(x){}tk[c.dataset.d]=c.checked;H.LS.set('iv-plan',JSON.stringify(tk));}});
+document.addEventListener('click',e=>{
+ const q=e.target.closest('#qs .card');if(q)q.classList.toggle('open');
+ const s=e.target.closest('[data-say]');if(s){const x=ST[+s.dataset.say];H.say(x.join('. '),1,'en');}
+ const sh=e.target.closest('[data-sh]');if(sh&&window.toolkitOpen){const x=ST[+sh.dataset.sh];toolkitOpen('shadow',x[4],'Story: '+x[0]);}
+ const rh=e.target.closest('[data-rh]');if(rh){window.TUTOR_OPEN&&TUTOR_OPEN('behavioral');}
+ const mk=e.target.closest('[data-mk]');if(mk){window.TUTOR_OPEN&&TUTOR_OPEN(mk.dataset.mk);}
+});
+const R=(id,en,ar,p)=>({id,en,ar,p:p+' You are interviewing the candidate for Backend engineer, Payments at Paylane. Ask ONE question at a time, follow up to dig deeper, push back on vague answers. After each answer give: Score x/5 for structure, depth, correctness and communication, one line on what a strong answer adds. After 5 questions give a hire / lean hire / lean no hire / no hire signal and the top 3 fixes. Start now with your first question.'});
+window.TUTOR={name:'Interviewer',key:'iv-paylane',timer:true,start:'behavioral',modes:[R('recruiter','Recruiter','Recruiter','Run a 15-minute recruiter screen: motivation, background, salary expectations (do not give advice), notice period.'),R('behavioral','Behavioral','Behavioral','Run a behavioral round using STAR; ask about conflict, failure, ownership and impact; use the candidate stories on the page when relevant.'),R('technical','Technical','تقني','Run a technical deep dive on the candidate CV projects: refunds, idempotency, PostgreSQL.'),R('design','System design','System design','Run a 45-minute system design round: design a refund service with idempotency, a ledger and reconciliation. Guide through requirements, API, data model, scaling, failure modes.'),R('coding','Coding','Coding','Run a coding round: give one medium problem relevant to payments, ask the candidate to talk through the approach, then review complexity and edge cases.')],
+ ids:()=>['match','plan','stories','questions','mock','design','final'],context:()=>'Job description (sample): Backend engineer, Payments at Paylane: Java/Go services, idempotency, Kafka, PostgreSQL, distributed design, mentoring.\nCV (sample): 2 years Java payment services, built refund idempotency keys, Kafka consumer only, basic PostgreSQL, reviewed junior PRs.\nMatch matrix:\n'+MT.map(r=>r.join(' | ')).join('\n')+'\nStories:\n'+ST.map(s=>s.join(' / ')).join('\n')};
+window.TK.topic='Interview prep: Backend engineer, Payments';
+document.addEventListener('langchange',render);render();
+}
+</script>
+<script src="../shared/toolkit.js"></script>
+<script src="../shared/tutor.js"></script>
+</body></html>

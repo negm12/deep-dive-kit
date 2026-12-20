@@ -1,0 +1,10 @@
+{
+  "name": "first-principles-learning",
+  "version": "1.0.0",
+  "description": "Learn any subject from first principles: roadmaps, deep chat lessons, interactive topic pages, interview prep, code hubs and spaced review, with language practice.",
+  "author": { "name": "negm12", "url": "https://github.com/negm12" },
+  "homepage": "https://github.com/negm12/first-principles-learning-claude-skills",
+  "repository": "https://github.com/negm12/first-principles-learning-claude-skills",
+  "license": "MIT",
+  "keywords": ["learning", "roadmap", "interview", "study", "spaced-repetition", "language-learning"]
+}

@@ -1,0 +1,12 @@
+First Principles Learning
+Copyright (c) 2026 negm12. Licensed under the MIT License (see LICENSE).
+
+This project uses Archify (https://github.com/tt-a1i/archify),
+licensed under the Apache License, Version 2.0. The skills download Archify
+when they build a page; Archify's code is not copied into this repository's
+source. The example diagrams in examples/ (diagrams/*.html and the offline
+HTML file) were rendered with Archify and contain its viewer code, which
+remains under the Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
+
+The sample company "Paylane", its repository and the sample CV in examples/
+are fictional.

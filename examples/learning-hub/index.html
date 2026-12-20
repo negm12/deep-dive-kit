@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer fundamentals learning hub</title>
+<meta name="claude:search" content="A sample learning hub: the main page of a learning workflow. It shows a full computer fundamentals roadmap with prerequisites, levels, sections, start commands and next steps, a progress dashboard with a mastery heatmap, spaced review flashcards, an Archify roadmap diagram, and links to a topic page, an interview prep page and a code hub. English and Arabic, five color palettes, narration, an AI tutor and a tap-to-learn toolkit.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/base.css"></head><body>
+<nav class="fbar" aria-label="Features bar"><div class="fin">
+<a class="brand" href="index.html" data-en="Learning hub" data-ar="الـ Learning hub"></a><button class="fb" id="b-toc" aria-expanded="false" aria-controls="p-toc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="lb" data-en="Contents" data-ar="المحتويات"></span></button>
+<button class="fb" id="b-lang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="b-lang-t"></span></button>
+<button class="fb" id="b-style" aria-expanded="false" aria-controls="p-style"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.5" fill="currentColor"/><circle cx="12" cy="7.5" r="1.5" fill="currentColor"/><circle cx="15.5" cy="10" r="1.5" fill="currentColor"/></svg><span class="lb" data-en="Style" data-ar="الشكل"></span></button>
+<button class="fb" id="b-learn" aria-expanded="false" aria-controls="p-learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span id="b-learn-t"></span></button>
+<button class="fb play" id="b-listen"><svg viewBox="0 0 24 24" fill="currentColor"><path id="b-listen-i" d="M8 5v14l11-7z"/></svg><span id="b-listen-t"></span></button>
+<button class="fb" id="b-tutor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="lb" data-en="Tutor" data-ar="المدرّس"></span></button>
+<button class="fb on" id="b-tap" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11V5a2 2 0 014 0v6m0-2a2 2 0 014 0v2m-4-2v2m4 0a2 2 0 014 0v3a7 7 0 01-7 7h-1a6 6 0 01-5-3l-3-5a2 2 0 013-2l2 2"/></svg><span class="lb" data-en="Tap to learn" data-ar="اضغط واتعلم"></span></button><button class="fb" id="b-dl" aria-expanded="false" aria-controls="p-dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span class="lb" data-en="Download" data-ar="تنزيل"></span></button><button class="fb" id="b-set" aria-expanded="false" aria-controls="p-set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span class="lb" data-en="Settings" data-ar="الإعدادات"></span></button></div><div class="prog" id="prog"></div></nav>
+<div class="pop" id="p-toc" role="dialog" aria-label="Contents"><h3 data-en="Contents" data-ar="المحتويات"></h3><div class="plist" id="ptoc"></div></div>
+<div class="pop" id="p-style" role="dialog" aria-label="Style"><h3 data-en="Colors" data-ar="الألوان"></h3><div class="sw" id="sw"></div><h3 data-en="Mode" data-ar="الوضع"></h3><div class="seg" id="mode"></div><h3 data-en="Text size" data-ar="حجم الخط"></h3><div class="seg" id="size"><button data-s="0.9">A−</button><button data-s="1">A</button><button data-s="1.15">A+</button></div></div>
+<div class="pop" id="p-dl" role="dialog" aria-label="Download"><h3 data-en="Download" data-ar="تنزيل"></h3><div class="plist"><a href="#" data-site-dl data-en="The whole site as one HTML file (works offline)" data-ar="الموقع كله في ملف HTML واحد (بيشتغل من غير نت)"></a><a href="#" id="b-md" data-en="The roadmap as Markdown (.md)" data-ar="الخريطة كـ Markdown (.md)"></a></div><p class="credit" data-en="Every page, diagram, the toolkit and the Tutor are inside the one file. Open it in Chrome or Edge." data-ar="كل الصفحات والرسومات والأدوات والمدرّس جوه الملف الواحد. افتحه في Chrome أو Edge."></p></div>
+<div class="pop" id="p-set" role="dialog" aria-label="Settings"><h3 data-en="Settings" data-ar="الإعدادات"></h3><p id="set-mode" class="credit"></p><div id="set-key"><label class="fl"><span data-en="Claude API key (only for the downloaded file)" data-ar="Claude API key (للملف المتنزل بس)"></span><input id="apikey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label><p class="credit" data-en="Stored only in this browser, never inside the file. Get one at console.anthropic.com; usage is billed to your API account." data-ar="بيتخزن في المتصفح ده بس، عمره ما بيدخل جوه الملف. تجيبه من console.anthropic.com؛ والاستخدام على حساب الـ API بتاعك."></p><div class="row"><button class="btn pri" id="set-save" data-en="Save" data-ar="حفظ"></button><button class="btn" id="set-clear" data-en="Remove key" data-ar="امسح الـ key"></button></div></div></div>
+<div class="pop" id="p-learn" role="dialog" aria-label="Learning language"><h3 data-en="The language you are practicing" data-ar="اللغة اللي بتتمرن عليها"></h3><p class="credit" data-en="This does not translate the page (use the Page button for English or Arabic). It sets the language for translations, the Tutor, the Language corner and the practice card." data-ar="ده مش بيترجم الصفحة (زرار الصفحة للإنجليزي والعربي). ده بيحدد لغة الترجمة والمدرّس وركن اللغة وكارت التمرين."></p><div class="learn-opt" id="learnsel"></div></div>
+<style>
+.k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.k div{background:var(--bg);border-radius:14px;padding:12px;text-align:center}.k b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}.k span{font-size:13px;color:var(--soft)}
+@media(max-width:560px){.k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.today{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin:14px 0}
+@media(max-width:700px){.today{grid-template-columns:minmax(0,1fr)}}
+.tcard{background:var(--bg);border-radius:18px;padding:16px 18px;display:grid;gap:6px;align-content:start}
+.tcard.main{background:var(--paper);border:2px solid var(--acc)}
+.tcard .lbl{font-size:13px;font-weight:700;color:var(--soft)}
+.tcard .big{font-size:calc(22px * var(--scale));line-height:1.25}.tcard small{font-size:15px;font-weight:600;color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.stats div{background:var(--bg);border-radius:16px;padding:12px 8px;text-align:center}.stats b{display:block;font-size:calc(30px * var(--scale));line-height:1.1;font-variant-numeric:tabular-nums}.stats span{font-size:13px;color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.panel{background:var(--bg);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.panel h3,.panel summary{font-size:16px;font-weight:800;margin:0 0 10px}.panel summary{cursor:pointer;margin:0}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:110px}
+.week div{display:grid;gap:4px;justify-items:center;align-self:end}.week i{display:block;width:100%;max-width:28px;border-radius:6px 6px 2px 2px;background:var(--acc)}.week i.z{background:var(--rule)}.week span{font-size:12px;color:var(--soft)}
+.lvl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin-bottom:10px;font-size:15px}
+.bar2{grid-column:1/-1;height:10px;border-radius:5px;background:var(--rule);overflow:hidden}.bar2 i{display:block;height:100%;background:var(--acc);border-radius:5px}
+.secs{display:grid;gap:2px}
+.srow{display:grid;grid-template-columns:2.2em minmax(0,1fr) 110px 7.5em;gap:10px;align-items:center;padding:8px 6px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:15px}
+.srow .bar2{grid-column:auto}.srow:hover{background:var(--paper)}.srow .n{font-weight:800;color:var(--soft)}.srow .pc{font-size:13px;color:var(--soft);text-align:end;white-space:nowrap}
+@media(max-width:520px){.srow{grid-template-columns:2em minmax(0,1fr) 6.5em}.srow .bar2{grid-column:2/-1;grid-row:2}}
+.prac{border:1.5px solid color-mix(in srgb,var(--acc) 35%,transparent)}.pr-ph{font-size:calc(22px * var(--scale));font-weight:700;margin:4px 0;direction:ltr;text-align:start}
+.weak{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--rule)}.weak:first-child{border-top:0}.weak b{flex:1 1 220px}
+.heat{display:grid;gap:4px;max-width:520px}.hr{display:flex;gap:4px;align-items:center}.hl{width:24px;font-size:12px;color:var(--soft);text-align:center}.hr i{width:26px;height:20px;border-radius:5px;border:1px solid var(--rule)}
+details.sec summary{cursor:pointer;list-style:none}details.sec summary::-webkit-details-marker{display:none}
+ul.subs{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:12px}ul.subs li{border-top:1px solid var(--rule);padding-top:10px}
+label.tk{display:inline-flex;gap:8px;align-items:center;min-height:32px;font-weight:600}label.tk input{width:20px;height:20px}
+.lvh{margin:22px 0 10px;color:var(--acc2)}
+.tools a.card{text-decoration:none;color:var(--ink);display:block}.tools a.card:hover{border-color:var(--acc)}
+.cmds td:first-child{white-space:nowrap}
+</style>
+<header class="band"><div class="wrap">
+<span class="tag" data-en="Learning hub · sample" data-ar="Learning hub · مثال"></span>
+<h1 data-read data-en="Computer fundamentals: from the transistor to the principal engineer" data-ar="أساسيات الكمبيوتر: من الترانزستور للـ principal engineer"></h1>
+<p class="lede" data-read data-en="Your roadmap and every page you build live here. Start a topic in a chat, then say archive topic and its page appears in this hub." data-ar="الخريطة بتاعتك وكل صفحة بتعملها موجودين هنا. ابدأ موضوع في شات، وبعدين قول archive topic وصفحته هتظهر في الـ hub ده."></p>
+<p class="credit" data-en="Assumed: a 2-year FinTech engineer, about 1 hour a day, learning English. Progress numbers on this sample are example data." data-ar="الافتراضات: مهندس FinTech بخبرة سنتين، حوالي ساعة في اليوم، بيتعلم إنجليزي. أرقام التقدم في المثال ده بيانات للتوضيح."></p>
+<p class="hint" data-en="Tip: tap any sentence to translate, explain, discuss, quiz or listen. Open the Tutor to talk about the roadmap." data-ar="نصيحة: اضغط على أي جملة علشان تترجمها أو تشرحها أو تناقشها أو تتسأل فيها أو تسمعها. افتح المدرّس علشان تتكلم عن الخريطة."></p>
+</div></header>
+
+<section class="band paper" id="dash"><div class="wrap">
+<h2 data-read data-en="Your dashboard" data-ar="لوحة التقدم بتاعتك"></h2>
+<p class="credit" data-en="Example numbers on this sample; your own fill in as you study." data-ar="أرقام توضيحية في المثال ده؛ أرقامك هتتملي وإنت بتذاكر."></p>
+<div class="today">
+ <div class="tcard main"><span class="lbl" data-en="Next step" data-ar="الخطوة الجاية"></span><b class="big" data-read id="d-next"></b><p class="credit" id="d-next-why"></p><div class="row"><button class="btn pri" id="d-copy"></button><a class="btn" href="#sec-0" data-en="See the section" data-ar="شوف القسم"></a></div></div>
+ <div class="tcard"><span class="lbl" data-en="Review today" data-ar="مراجعة النهارده"></span><b class="big"><span id="due"></span> <small data-en="cards due" data-ar="كارت"></small></b><p class="credit" data-en="About 5 minutes" data-ar="حوالي 5 دقايق"></p><a class="btn pri" href="#review" id="d-rev" data-en="Start review" data-ar="ابدأ المراجعة"></a></div>
+</div>
+<div class="stats">
+ <div><b id="k-streak"></b><span data-en="days in a row" data-ar="يوم ورا بعض"></span></div>
+ <div><b id="k-week"></b><span data-en="hours this week" data-ar="ساعة الأسبوع ده"></span></div>
+ <div><b id="k-pct"></b><span data-en="of the roadmap done" data-ar="من الخريطة خلص"></span></div>
+</div>
+<div class="two">
+ <div class="panel"><h3 data-en="This week" data-ar="الأسبوع ده"></h3><div class="week" id="week"></div><p class="credit" id="week-note"></p></div>
+ <div class="panel"><h3 data-en="Progress by level" data-ar="التقدم حسب المستوى"></h3><div id="levels"></div></div>
+</div>
+<div class="panel"><h3 data-en="Sections" data-ar="الأقسام"></h3><div class="secs" id="secs"></div></div>
+<div class="panel"><h3 data-en="Needs attention" data-ar="محتاج اهتمام"></h3><div id="weak"></div></div>
+<div class="panel prac" id="practice"><h3 id="pr-h"></h3><p class="pr-ph" id="pr-ph" data-tk-skip></p><p class="credit" id="pr-tr"></p><div class="row"><button class="btn pri" id="pr-play"></button><button class="btn" id="pr-slow"></button><button class="btn" id="pr-sh"></button><button class="btn" id="pr-next"></button><button class="btn" id="pr-change" data-en="Change language" data-ar="غيّر اللغة"></button></div></div>
+<details class="panel"><summary data-en="Detailed mastery map (every subtopic)" data-ar="خريطة الإتقان بالتفصيل (كل موضوع فرعي)"></summary><div class="heat" id="heat" style="margin-top:12px"></div><p class="credit" data-en="Darker means stronger, from 0 to 5." data-ar="كل ما يغمق يبقى أقوى، من 0 لـ 5."></p></details>
+</div></section>
+
+<section class="band" id="review"><div class="wrap">
+<h2 data-read data-en="Spaced review" data-ar="المراجعة المتباعدة"></h2>
+<p data-en="Cards from your archived topics come back just before you would forget them: after 1, 3, 7, 16 and 35 days." data-ar="الكروت من المواضيع اللي أرشفتها بترجعلك قبل ما تنساها بشوية: بعد 1 و 3 و 7 و 16 و 35 يوم."></p>
+<div id="rev"></div>
+</div></section>
+
+<section class="band paper" id="before"><div class="wrap">
+<h2 data-read data-en="Before you start" data-ar="قبل ما تبدأ"></h2>
+<div class="scroll"><table class="t"><thead><tr><th data-en="You need" data-ar="محتاج"></th><th data-en="Status" data-ar="الحالة"></th><th data-en="How to fill the gap" data-ar="إزاي تسد الفجوة"></th></tr></thead><tbody id="pre"></tbody></table></div>
+</div></section>
+
+<section class="band" id="roadmap"><div class="wrap">
+<h2 data-read data-en="The roadmap" data-ar="الخريطة"></h2>
+<p data-read data-en="Thirteen sections in four levels, ordered so each section's prerequisites come first. Open a section to see its subtopics, milestone and start commands." data-ar="تلاتاشر قسم في أربع مستويات، مترتبين بحيث المتطلبات تيجي الأول. افتح أي قسم علشان تشوف المواضيع الفرعية والمشروع العملي وأوامر البداية."></p>
+<div class="dia"><iframe id="dia" title="Roadmap diagram" loading="lazy"></iframe></div>
+<div id="road"></div>
+</div></section>
+
+<section class="band paper" id="next"><div class="wrap">
+<h2 data-read data-en="What comes next" data-ar="الخطوة الجاية"></h2>
+<div class="grid" id="nextg"></div>
+</div></section>
+
+<section class="band tools" id="tools"><div class="wrap">
+<h2 data-read data-en="More in this hub" data-ar="حاجات تانية في الـ hub"></h2>
+<div class="grid">
+<a class="card" href="topics/digital-logic-1/index.html"><h3 data-en="Topic page: How electricity becomes logic" data-ar="صفحة موضوع: إزاي الكهرباء بتتحول لمنطق"></h3><p data-en="Made by archive topic: animated lesson, gate lab, 13 deep sections, Language lab." data-ar="معمولة بـ archive topic: درس متحرك، ومعمل بوابات، و13 قسم بالتفصيل، ومعمل اللغة."></p></a>
+<a class="card" href="interview/index.html"><h3 data-en="Interview prep: Backend engineer" data-ar="تحضير إنترفيو: Backend engineer"></h3><p data-en="Made by interview prep: match matrix, plan, story bank, mock interview with a timer." data-ar="معمولة بـ interview prep: مصفوفة التطابق، والخطة، وبنك القصص، و mock interview بتايمر."></p></a>
+<a class="card" href="code/index.html"><h3 data-en="Code hub: Refund a payment" data-ar="Code hub: استرجاع دفعة"></h3><p data-en="Made by explain repo: feature flow, Archify sequence diagram, hover any method to see its code." data-ar="معمولة بـ explain repo: مسار الـ feature، ورسمة sequence من Archify، وحط الماوس على أي method تشوف الكود بتاعها."></p></a>
+</div></div></section>
+
+<section class="band paper" id="help"><div class="wrap">
+<h2 data-read data-en="Commands" data-ar="الأوامر"></h2>
+<div class="scroll"><table class="t cmds"><tbody>
+<tr><td><code class="cmd">start roadmap: X</code></td><td data-en="Build a roadmap and its hub" data-ar="اعمل خريطة والـ hub بتاعها"></td></tr>
+<tr><td><code class="cmd">placement test: X</code></td><td data-en="Skip what you already know" data-ar="اتخطى اللي إنت عارفه"></td></tr>
+<tr><td><code class="cmd">start topic: X</code></td><td data-en="Learn a topic in the chat" data-ar="اتعلم موضوع في الشات"></td></tr>
+<tr><td><code class="cmd">archive topic</code></td><td data-en="Add the topic's page to this hub" data-ar="ضيف صفحة الموضوع للـ hub ده"></td></tr>
+<tr><td><code class="cmd">refresh topic: X</code></td><td data-en="Recover something you forgot" data-ar="رجّع حاجة نسيتها"></td></tr>
+<tr><td><code class="cmd">review</code> · <code class="cmd">review week</code></td><td data-en="Spaced review and weekly quiz" data-ar="مراجعة متباعدة وكويز أسبوعي"></td></tr>
+<tr><td><code class="cmd">interview prep: role at company</code></td><td data-en="Prepare with your job description and CV" data-ar="اتحضر بالـ job description والـ CV بتاعك"></td></tr>
+<tr><td><code class="cmd">explain repo: link</code></td><td data-en="Turn a repository into a code hub" data-ar="حوّل repository لـ code hub"></td></tr>
+<tr><td><code class="cmd">progress</code> · <code class="cmd">daily plan</code></td><td data-en="Progress report and daily reminders" data-ar="تقرير التقدم وتذكير يومي"></td></tr>
+<tr><td><code class="cmd">learning language: German</code></td><td data-en="Change the language you learn" data-ar="غيّر اللغة اللي بتتعلمها"></td></tr>
+</tbody></table></div>
+<p class="credit" style="margin-top:14px"><span data-en="Diagrams made with Archify (Apache-2.0)." data-ar="الرسومات معمولة بـ Archify (Apache-2.0)."></span> <a href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener">github.com/tt-a1i/archify</a></p>
+</div></section>
+<script>window.SITE_ROOT='';</script>
+<script src="shared/fallback.js"></script>
+<script src="shared/bar.js"></script>
+<script src="shared/site.js"></script>
+<script src="home.js"></script>
+<script src="shared/toolkit.js"></script>
+<script src="shared/tutor.js"></script>
+</body></html>

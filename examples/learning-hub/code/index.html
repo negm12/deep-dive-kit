@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code hub sample</title>
+<meta name="claude:search" content="A sample code hub page from a learning workflow: the Refund a payment feature of a fictional payments API. It shows a plain summary, an Archify sequence diagram, a step-by-step walkthrough through the real methods with highlighted lines, and every method name opens a card with its signature, implementation, file and line, callers and callees. English and Arabic, toolkit and AI tutor.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/base.css"></head><body>
+<nav class="fbar" aria-label="Features bar"><div class="fin">
+<a class="brand" href="../index.html" data-en="Code hub" data-ar="الـ Code hub"></a><a class="fb" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H5v-9"/></svg><span class="lb" data-en="Roadmap" data-ar="الخريطة"></span></a><button class="fb" id="b-toc" aria-expanded="false" aria-controls="p-toc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="lb" data-en="Contents" data-ar="المحتويات"></span></button>
+<button class="fb" id="b-lang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="b-lang-t"></span></button>
+<button class="fb" id="b-style" aria-expanded="false" aria-controls="p-style"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.5" fill="currentColor"/><circle cx="12" cy="7.5" r="1.5" fill="currentColor"/><circle cx="15.5" cy="10" r="1.5" fill="currentColor"/></svg><span class="lb" data-en="Style" data-ar="الشكل"></span></button>
+<button class="fb" id="b-learn" aria-expanded="false" aria-controls="p-learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span id="b-learn-t"></span></button>
+<button class="fb play" id="b-listen"><svg viewBox="0 0 24 24" fill="currentColor"><path id="b-listen-i" d="M8 5v14l11-7z"/></svg><span id="b-listen-t"></span></button>
+<button class="fb" id="b-tutor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="lb" data-en="Tutor" data-ar="المدرّس"></span></button>
+<button class="fb on" id="b-tap" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11V5a2 2 0 014 0v6m0-2a2 2 0 014 0v2m-4-2v2m4 0a2 2 0 014 0v3a7 7 0 01-7 7h-1a6 6 0 01-5-3l-3-5a2 2 0 013-2l2 2"/></svg><span class="lb" data-en="Tap to learn" data-ar="اضغط واتعلم"></span></button><button class="fb" id="b-dl" aria-expanded="false" aria-controls="p-dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span class="lb" data-en="Download" data-ar="تنزيل"></span></button><button class="fb" id="b-set" aria-expanded="false" aria-controls="p-set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span class="lb" data-en="Settings" data-ar="الإعدادات"></span></button></div><div class="prog" id="prog"></div></nav>
+<div class="pop" id="p-toc" role="dialog" aria-label="Contents"><h3 data-en="Contents" data-ar="المحتويات"></h3><div class="plist" id="ptoc"></div></div>
+<div class="pop" id="p-style" role="dialog" aria-label="Style"><h3 data-en="Colors" data-ar="الألوان"></h3><div class="sw" id="sw"></div><h3 data-en="Mode" data-ar="الوضع"></h3><div class="seg" id="mode"></div><h3 data-en="Text size" data-ar="حجم الخط"></h3><div class="seg" id="size"><button data-s="0.9">A−</button><button data-s="1">A</button><button data-s="1.15">A+</button></div></div>
+<div class="pop" id="p-dl" role="dialog" aria-label="Download"><h3 data-en="Download" data-ar="تنزيل"></h3><div class="plist"><a href="#" data-site-dl data-en="The whole site as one HTML file (works offline)" data-ar="الموقع كله في ملف HTML واحد (بيشتغل من غير نت)"></a></div><p class="credit" data-en="Every page, diagram, the toolkit and the Tutor are inside the one file. Open it in Chrome or Edge." data-ar="كل الصفحات والرسومات والأدوات والمدرّس جوه الملف الواحد. افتحه في Chrome أو Edge."></p></div>
+<div class="pop" id="p-set" role="dialog" aria-label="Settings"><h3 data-en="Settings" data-ar="الإعدادات"></h3><p id="set-mode" class="credit"></p><div id="set-key"><label class="fl"><span data-en="Claude API key (only for the downloaded file)" data-ar="Claude API key (للملف المتنزل بس)"></span><input id="apikey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label><p class="credit" data-en="Stored only in this browser, never inside the file. Get one at console.anthropic.com; usage is billed to your API account." data-ar="بيتخزن في المتصفح ده بس، عمره ما بيدخل جوه الملف. تجيبه من console.anthropic.com؛ والاستخدام على حساب الـ API بتاعك."></p><div class="row"><button class="btn pri" id="set-save" data-en="Save" data-ar="حفظ"></button><button class="btn" id="set-clear" data-en="Remove key" data-ar="امسح الـ key"></button></div></div></div>
+<div class="pop" id="p-learn" role="dialog" aria-label="Learning language"><h3 data-en="The language you are practicing" data-ar="اللغة اللي بتتمرن عليها"></h3><p class="credit" data-en="This does not translate the page (use the Page button for English or Arabic). It sets the language for translations, the Tutor, the Language corner and the practice card." data-ar="ده مش بيترجم الصفحة (زرار الصفحة للإنجليزي والعربي). ده بيحدد لغة الترجمة والمدرّس وركن اللغة وكارت التمرين."></p><div class="learn-opt" id="learnsel"></div></div>
+<style>
+.sym{color:var(--acc);font-weight:700;border-bottom:1.5px dotted var(--acc);cursor:pointer}
+pre.code .sym{color:#7fd4dc;border-bottom-color:#7fd4dc}
+#sc{position:fixed;z-index:62;width:min(560px,calc(100vw - 20px));max-height:70vh;overflow:auto;background:var(--paper);border:1px solid var(--rule);border-radius:16px;box-shadow:0 14px 44px rgba(0,0,0,.28);padding:14px;display:none}
+#sc.show{display:block}#sc .f{font-size:13px;color:var(--soft)}#sc .sig{font:600 13px ui-monospace,Menlo,monospace;direction:ltr;text-align:left;overflow-wrap:anywhere}
+.wk{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;background:var(--paper);border-radius:16px;padding:14px}
+.wk .msg{font-weight:700}.wk pre.code{margin:0}.wk .ln{display:block;padding:0 6px;border-left:4px solid transparent}.wk .ln.on{background:rgba(79,193,202,.22);border-left-color:#4fc1ca}
+.wk .ln i{color:#8a7d78;font-style:normal;display:inline-block;width:2.5ch;margin-right:8px;text-align:right}
+.steps{display:flex;gap:4px;flex-wrap:wrap}.steps span{width:28px;height:8px;border-radius:4px;background:var(--rule)}.steps span.on{background:var(--acc)}
+</style>
+<header class="band"><div class="wrap">
+<span class="tag" data-en="Code hub · sample" data-ar="Code hub · مثال"></span>
+<h1 data-read data-en="paylane-api: Refund a payment" data-ar="paylane-api: استرجاع دفعة"></h1>
+<p class="lede" data-read data-en="A fictional repository, to show what explain repo builds: one page per feature found in the code. Hover or tap any method name to see its implementation." data-ar="Repository وهمي، علشان نوري explain repo بيعمل إيه: صفحة لكل feature لقاها في الكود. حط الماوس أو اضغط على أي اسم method تشوف الكود بتاعه."></p>
+<p class="hint" data-en="Tip: tap a method name for its code; tap a sentence for the toolkit." data-ar="نصيحة: اضغط على اسم method تشوف الكود؛ واضغط على جملة تفتح الأدوات."></p>
+</div></header>
+<section class="band paper" id="summary"><div class="wrap">
+<h2 data-read data-en="What this feature does" data-ar="الـ feature دي بتعمل إيه"></h2>
+<p id="sum"></p>
+<div class="row"><span class="chip" data-en="7 methods" data-ar="7 methods"></span><span class="chip" data-en="6 files" data-ar="6 ملفات"></span><span class="chip ok" data-en="Tests: 9 cover this flow" data-ar="الاختبارات: 9 بيغطوا المسار ده"></span><span class="chip bad" data-en="Risk: PSP call inside the DB transaction" data-ar="خطر: طلب الـ PSP جوه الـ DB transaction"></span></div>
+</div></section>
+<section class="band" id="flow"><div class="wrap">
+<h2 data-read data-en="The full flow" data-ar="المسار كامل"></h2>
+<div class="dia"><iframe id="dia" title="Refund sequence diagram" loading="lazy"></iframe></div>
+</div></section>
+<section class="band paper" id="walk"><div class="wrap">
+<h2 data-read data-en="Walk through the code" data-ar="امشي في الكود خطوة خطوة"></h2>
+<div class="wk"><div class="steps" id="wst"></div><div class="msg" id="wmsg" aria-live="polite"></div><div class="f" id="wf"></div><pre class="code" id="wcode"></pre>
+<div class="row"><button class="btn" id="wprev">‹</button><button class="btn pri" id="wplay"></button><button class="btn" id="wnext">›</button></div></div>
+</div></section>
+<section class="band" id="risks"><div class="wrap">
+<h2 data-read data-en="Risks found in the code" data-ar="مخاطر لقيناها في الكود"></h2>
+<ul id="rk"></ul>
+</div></section>
+<div id="sc" role="dialog" aria-label="Method details"></div>
+<script>window.SITE_ROOT='../';</script>
+<script src="../shared/fallback.js"></script>
+<script src="../shared/bar.js"></script>
+<script src="../shared/site.js"></script>
+<script>
+const SY={"RefundController.create": {"f": "api/RefundController.java", "l": 21, "sig": "ResponseEntity<RefundResult> create(String idemKey, RefundRequest req)", "doc": "HTTP entry point: POST /refunds.", "code": "@PostMapping(\"/refunds\")\npublic ResponseEntity<RefundResult> create(\n    @RequestHeader(\"Idempotency-Key\") String idemKey,\n    @RequestBody RefundRequest req) {\n  RefundResult r = refundService.refund(\n      new RefundCommand(idemKey, req.paymentId(), req.amountCents()));\n  return ResponseEntity.status(201).body(r);\n}", "callers": [], "callees": ["RefundService.refund"]}, "RefundService.refund": {"f": "refunds/RefundService.java", "l": 34, "sig": "RefundResult refund(RefundCommand cmd)", "doc": "Runs one refund inside a single database transaction.", "code": "@Transactional\npublic RefundResult refund(RefundCommand cmd) {\n  Optional<RefundResult> prior = idempotencyStore.find(cmd.idemKey());\n  if (prior.isPresent()) return prior.get();\n  Payment p = paymentRepository.lockForUpdate(cmd.paymentId());\n  refundPolicy.check(p, cmd.amountCents());\n  PspResult psp = pspClient.refund(p.pspRef(), cmd.amountCents());\n  RefundResult r = ledgerService.postRefund(p, cmd.amountCents(), psp);\n  idempotencyStore.save(cmd.idemKey(), r);\n  return r;\n}", "callers": ["RefundController.create"], "callees": ["IdempotencyStore.find", "PaymentRepository.lockForUpdate", "RefundPolicy.check", "PspClient.refund", "LedgerService.postRefund"]}, "IdempotencyStore.find": {"f": "refunds/IdempotencyStore.java", "l": 18, "sig": "Optional<RefundResult> find(String key)", "doc": "Returns the stored result for a key that was already processed.", "code": "public Optional<RefundResult> find(String key) {\n  return jdbc.query(\n      \"SELECT result FROM idempotency WHERE key = ?\",\n      this::mapResult, key).stream().findFirst();\n}", "callers": ["RefundService.refund"], "callees": []}, "PaymentRepository.lockForUpdate": {"f": "payments/PaymentRepository.java", "l": 42, "sig": "Payment lockForUpdate(UUID id)", "doc": "Pessimistic row lock so two refunds cannot race on the same payment.", "code": "public Payment lockForUpdate(UUID id) {\n  return jdbc.queryForObject(\n      \"SELECT * FROM payments WHERE id = ? FOR UPDATE\",\n      this::mapPayment, id);\n}", "callers": ["RefundService.refund"], "callees": []}, "RefundPolicy.check": {"f": "refunds/RefundPolicy.java", "l": 12, "sig": "void check(Payment p, long amountCents)", "doc": "Guard: rejects refunds above what is still refundable.", "code": "public void check(Payment p, long amountCents) {\n  long refundable = p.capturedCents() - p.refundedCents();\n  if (amountCents <= 0 || amountCents > refundable) {\n    throw new RefundRejected(\"amount exceeds refundable \" + refundable);\n  }\n}", "callers": ["RefundService.refund"], "callees": []}, "PspClient.refund": {"f": "psp/PspClient.java", "l": 57, "sig": "PspResult refund(String pspRef, long amountCents)", "doc": "Calls the payment service provider with a timeout and retries.", "code": "public PspResult refund(String pspRef, long amountCents) {\n  return retry.execute(() -> http.post(\"/refunds\",\n      Map.of(\"ref\", pspRef, \"amount\", amountCents),\n      PspResult.class), Duration.ofSeconds(3));\n}", "callers": ["RefundService.refund"], "callees": []}, "LedgerService.postRefund": {"f": "ledger/LedgerService.java", "l": 29, "sig": "RefundResult postRefund(Payment p, long amountCents, PspResult psp)", "doc": "Writes balanced double-entry journal lines for the refund.", "code": "public RefundResult postRefund(Payment p, long amountCents, PspResult psp) {\n  UUID entry = journal.post(List.of(\n      debit(\"merchant_balance\", p.merchantId(), amountCents),\n      credit(\"customer_refunds\", p.customerId(), amountCents)));\n  payments.addRefunded(p.id(), amountCents);\n  return new RefundResult(entry, psp.status());\n}", "callers": ["RefundService.refund"], "callees": []}};
+const STEPS=[["RefundController.create", [1, 2, 3, 4], "POST /refunds arrives with an Idempotency-Key header.", "طلب POST /refunds بيوصل ومعاه Idempotency-Key."], ["RefundService.refund", [2, 3], "If this key was already processed, return the first result: retries are safe.", "لو الـ key ده اتعالج قبل كده، رجّع أول نتيجة: الـ retries آمنة."], ["IdempotencyStore.find", [1, 2, 3, 4], "Look the key up in the idempotency table.", "دوّر على الـ key في جدول الـ idempotency."], ["PaymentRepository.lockForUpdate", [3], "Lock the payment row so two refunds cannot race.", "اقفل صف الدفعة علشان مفيش refundين يتسابقوا."], ["RefundPolicy.check", [2, 3, 4], "Guard: reject if the amount is above what is still refundable.", "حماية: ارفض لو المبلغ أكبر من المتاح للاسترجاع."], ["PspClient.refund", [2, 3, 4], "Ask the card network to refund, with a timeout and retries.", "اطلب الاسترجاع من شبكة الكروت، بـ timeout و retries."], ["LedgerService.postRefund", [2, 3, 4], "Write balanced debit and credit lines, then update the refunded total.", "اكتب قيد مدين ودائن متوازنين، وبعدين حدّث إجمالي المسترجع."], ["RefundService.refund", [9, 10], "Save the result under the key and return it; the transaction commits.", "احفظ النتيجة على الـ key ورجّعها؛ والـ transaction بيتعمل commit."]];
+{
+const $=id=>document.getElementById(id),H=HUB,L=H.L,esc=H.esc;
+const names=Object.keys(SY).sort((a,b)=>b.length-a.length);
+const short=n=>n.split('.')[1];
+function link(text){let out=esc(text);names.forEach(n=>{const m=short(n);out=out.replace(new RegExp('(^|[^\\w>"])('+n.replace('.','\\.')+'|'+m+')(?=\\()','g'),(all,pre,name)=>`${pre}<span class="sym" data-s="${n}" data-tk-skip tabindex="0">${name}</span>`)});return out}
+function linkProse(text){let out=esc(text);names.forEach(n=>{out=out.split(n).join(`<span class="sym" data-s="${n}" data-tk-skip tabindex="0">${n}</span>`)});return out}
+const RK=[['PSP call inside the database transaction (RefundService.refund): a slow PSP holds the payment row lock for up to 3 seconds per retry.','طلب الـ PSP جوه الـ transaction (RefundService.refund): الـ PSP البطيء بيمسك قفل صف الدفعة لحد 3 ثواني في كل retry.'],
+['If the PSP succeeds but the commit fails, the refund is sent but not recorded. An outbox or a pending state would fix this.','لو الـ PSP نجح والـ commit فشل، الاسترجاع اتبعت ومتسجلش. الـ outbox أو حالة pending بتحل ده.'],
+['Concurrent requests with the same Idempotency-Key both pass IdempotencyStore.find; only the row lock serializes them.','طلبين في نفس الوقت بنفس الـ Idempotency-Key الاتنين بيعدّوا من IdempotencyStore.find؛ قفل الصف بس هو اللي بيرتبهم.']];
+function render(){
+ $('sum').innerHTML=linkProse(L('A merchant asks to refund part or all of a captured payment. RefundController.create receives it, RefundService.refund makes it safe to retry with an idempotency key, locks the payment, checks the refundable amount with RefundPolicy.check, calls the card network, and writes double-entry journal lines with LedgerService.postRefund.','التاجر بيطلب استرجاع جزء أو كل دفعة متحصّلة. RefundController.create بيستقبل الطلب، و RefundService.refund بيخليه آمن للـ retry بـ idempotency key، ويقفل الدفعة، ويتأكد من المبلغ المتاح بـ RefundPolicy.check، ويكلم شبكة الكروت، ويكتب قيود الدفتر بـ LedgerService.postRefund.'));
+ $('sum').setAttribute('data-read','');
+ $('rk').innerHTML=RK.map(r=>`<li data-read>${linkProse(L(r[0],r[1]))}</li>`).join('');
+ SITE.frame($('dia'),`../diagrams/refund-${H.lang}.html`);
+ $('ptoc').innerHTML=[['summary','What it does','بتعمل إيه'],['flow','Full flow','المسار كامل'],['walk','Walkthrough','خطوة خطوة'],['risks','Risks','المخاطر']].map(x=>`<a href="#${x[0]}">${esc(L(x[1],x[2]))}</a>`).join('');
+ draw();
+}
+let k=0,on=false,tm=0;
+function draw(){
+ const [n,lines,en,ar]=STEPS[k],s=SY[n];
+ $('wst').innerHTML=STEPS.map((_,i)=>`<span class="${i<=k?'on':''}"></span>`).join('');
+ $('wmsg').innerHTML=`${k+1}/${STEPS.length} · <span class="sym" data-s="${n}" data-tk-skip>${n}</span>: ${esc(L(en,ar))}`;
+ $('wf').textContent=`${s.f}:${s.l}`;
+ $('wcode').innerHTML=s.code.split('\n').map((ln,i)=>`<span class="ln${lines.includes(i+1)?' on':''}"><i>${s.l+i}</i>${link(ln)}</span>`).join('');
+ $('wplay').textContent=on?L('Pause','إيقاف مؤقت'):L('Play','تشغيل');
+}
+function tick(){clearTimeout(tm);if(!on)return;tm=setTimeout(()=>{if(k<STEPS.length-1){k++;draw();tick()}else{on=false;draw()}},3200)}
+$('wnext').onclick=()=>{k=Math.min(STEPS.length-1,k+1);draw()};$('wprev').onclick=()=>{k=Math.max(0,k-1);draw()};
+$('wplay').onclick=()=>{on=!on;if(on&&k>=STEPS.length-1)k=0;draw();tick()};
+// symbol card
+const sc=$('sc');let hideT=0;
+function showSym(n,el){const s=SY[n];if(!s)return;clearTimeout(hideT);
+ sc.innerHTML=`<div class="row" style="justify-content:space-between"><b class="ltr" dir="ltr">${esc(n)}</b><button class="btn" id="sc-x" aria-label="Close">×</button></div><div class="sig">${esc(s.sig)}</div><p style="margin:6px 0">${esc(s.doc)}</p><div class="f ltr" dir="ltr">${esc(s.f)}:${s.l} · <a href="#" onclick="return false">GitHub ↗</a></div><pre class="code">${s.code.split('\n').map((l,i)=>`<span style="color:#8a7d78">${String(s.l+i).padStart(3)} </span>${link(l)}`).join('\n')}</pre>
+ <div class="f">${esc(L('Called by','بيناديه'))}: ${s.callers.map(c=>`<span class="sym" data-s="${c}" data-tk-skip>${c}</span>`).join(', ')||'—'}</div><div class="f">${esc(L('Calls','بينادي'))}: ${s.callees.map(c=>`<span class="sym" data-s="${c}" data-tk-skip>${c}</span>`).join(', ')||'—'}</div>
+ <div class="row" style="margin-top:8px"><button class="btn pri" id="sc-ex">${esc(L('Explain this method','اشرح الـ method دي'))}</button><button class="btn" id="sc-wk">${esc(L('Show in walkthrough','وريني في الشرح'))}</button></div>`;
+ sc.classList.add('show');
+ const r=el.getBoundingClientRect(),w=sc.offsetWidth,hh=sc.offsetHeight;
+ if(innerWidth<700){sc.style.left='10px';sc.style.top='auto';sc.style.bottom='10px'}else{let top=r.bottom+8;if(top+hh>innerHeight-8)top=Math.max(70,r.top-hh-8);sc.style.bottom='auto';sc.style.top=top+'px';sc.style.left=Math.max(10,Math.min(innerWidth-w-10,r.left))+'px'}
+ $('sc-x').onclick=()=>sc.classList.remove('show');
+ $('sc-ex').onclick=()=>{sc.classList.remove('show');window.toolkitOpen&&toolkitOpen('explain',s.sig+'\n'+s.code,'Method '+n+' in '+s.f+': '+s.doc)};
+ $('sc-wk').onclick=()=>{const i=STEPS.findIndex(x=>x[0]===n);if(i>=0){k=i;on=false;draw();$('walk').scrollIntoView({behavior:'smooth'})}sc.classList.remove('show')};
+}
+document.addEventListener('mouseover',e=>{const s=e.target.closest('.sym');if(s&&matchMedia('(hover: hover)').matches&&!sc.contains(s))showSym(s.dataset.s,s)});
+document.addEventListener('mouseout',e=>{if(e.target.closest('.sym')&&!sc.contains(e.target)){hideT=setTimeout(()=>{if(!sc.matches(':hover'))sc.classList.remove('show')},400)}});
+sc.addEventListener('mouseleave',()=>{hideT=setTimeout(()=>sc.classList.remove('show'),300)});
+document.addEventListener('click',e=>{const s=e.target.closest('.sym');if(s){e.preventDefault();showSym(s.dataset.s,s)}else if(!e.target.closest('#sc'))sc.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')sc.classList.remove('show');if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('sym'))showSym(e.target.dataset.s,e.target)});
+window.TUTOR={name:L('Code tutor','مدرّس الكود'),key:'code-refund',ids:()=>['summary','flow','walk','risks'],context:()=>'Feature: Refund a payment in paylane-api (fictional sample).\n'+Object.entries(SY).map(([n,s])=>`${n} (${s.f}:${s.l}) ${s.sig}\n${s.code}`).join('\n\n')+'\nRisks:\n'+RK.map(r=>r[0]).join('\n'),
+ modes:[{id:'ask',en:'Ask about the code',ar:'اسأل عن الكود',p:'Answer questions about this feature\'s code, citing method names and file:line. Start by asking what they want to understand.'},{id:'whatif',en:'What happens if…',ar:'إيه اللي يحصل لو…',p:'Give the learner a failure scenario (timeout, duplicate request, crash between steps) and ask them to trace what the code does, step by step. Then correct them with citations.'},{id:'review',en:'Code review',ar:'Code review',p:'Ask the learner to review one method as in a pull request; then give your own review comments with severity.'},{id:'quiz',en:'Quiz me',ar:'اسألني',p:'Quiz the learner on this feature\'s flow, one question at a time.'}]};
+window.TK.topic='Code hub: Refund a payment';
+document.addEventListener('langchange',render);render();
+}
+</script>
+<script src="../shared/toolkit.js"></script>
+<script src="../shared/tutor.js"></script>
+</body></html>
