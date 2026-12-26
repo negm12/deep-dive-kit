@@ -1,9 +1,9 @@
 {
-  "name": "first-principles-learning",
+  "name": "deep-dive-kit",
   "owner": { "name": "negm12", "url": "https://github.com/negm12" },
   "plugins": [
     {
-      "name": "first-principles-learning",
+      "name": "deep-dive-kit",
       "source": "./",
       "description": "Six skills: start-roadmap, deep-topic-session, topic-archive, repo-explorer, interview-prep, study-coach."
     }

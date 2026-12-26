@@ -1,4 +1,4 @@
-# First Principles Learning
+# Deep Dive Kit
 
 **A Claude skills workflow that takes you from "I want to learn X" to deep mastery: a full roadmap, chat lessons from first principles, interactive pages you keep, interview prep and spaced review. It also helps you learn a language while you study.**
 

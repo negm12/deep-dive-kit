@@ -1,10 +1,10 @@
 {
-  "name": "first-principles-learning",
+  "name": "deep-dive-kit",
   "version": "1.0.0",
   "description": "Learn any subject from first principles: roadmaps, deep chat lessons, interactive topic pages, interview prep, code hubs and spaced review, with language practice.",
   "author": { "name": "negm12", "url": "https://github.com/negm12" },
-  "homepage": "https://github.com/negm12/first-principles-learning-claude-skills",
-  "repository": "https://github.com/negm12/first-principles-learning-claude-skills",
+  "homepage": "https://github.com/negm12/deep-dive-kit",
+  "repository": "https://github.com/negm12/deep-dive-kit",
   "license": "MIT",
   "keywords": ["learning", "roadmap", "interview", "study", "spaced-repetition", "language-learning"]
 }

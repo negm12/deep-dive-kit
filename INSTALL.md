@@ -15,8 +15,8 @@ The pages use Claude's artifact features (voice, microphone, AI answers, downloa
 ## 2b. Claude Code (plugin)
 
 ```bash
-/plugin marketplace add negm12/first-principles-learning-claude-skills
-/plugin install first-principles-learning@first-principles-learning
+/plugin marketplace add negm12/deep-dive-kit
+/plugin install deep-dive-kit@deep-dive-kit
 ```
 
 Or copy the folders in `skills/` to `~/.claude/skills/`. In Claude Code the chat skills (`start topic`, `interview prep`, `study-coach` commands) work fully; the interactive pages need the Claude app.
