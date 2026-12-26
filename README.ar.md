@@ -27,7 +27,7 @@ explain repo: https://github.com/...   →  code hub: كل feature ومساره�
 |---|---|---|
 | start-roadmap | `start roadmap: X` | بتبحث في الموضوع وتعمل خريطة كاملة: المتطلبات، والمستويات، والأقسام بالتفصيل، والساعات، والمشاريع، والخطوة الجاية. وبتعمل موقع الـ learning hub بلوحة تقدم. |
 | deep-topic-session | `start topic: X` | بتشرح موضوع واحد في الشات بس: شرح عميق على أجزاء، ومناقشة سؤال سؤال، و10+ تمارين بتتراجع واحد واحد. |
-| topic-archive | `archive topic` | بتحوّل الجلسة لصفحة تفاعلية في الـ hub: درس متحرك، و simulator للكود، ورسومات، وتمارين، وأسئلة وأجوبة، وملخص، وأدوات، ومدرّس، ومعمل لغة. |
+| topic-archive | `archive topic` | بتحوّل الجلسة لصفحة تفاعلية في الـ hub: فيديو محاكاة بصوت (قلم بيرسم، وجولة 3D جوه الجهاز، وكتابة كود قدامك)، و simulator للكود، ورسومات، وتمارين، وأسئلة وأجوبة، وملخص، وأدوات، ومدرّس، ومعمل لغة. |
 | repo-explorer | `explain repo: link` | بتقسم الـ repository لـ features من الكود وتعمل code hub: المسارات، ورسومات Archify، وشرح خطوة بخطوة، وحط الماوس على أي method تشوف الكود بتاعه. |
 | interview-prep | `interview prep: role at company` | بتستخدم الـ job description والـ CV: مصفوفة التطابق، وبحث عن الشركة، وخطة تحضير، وقصص STAR، و mock interviews بدرجات، وصفحة تحضير. |
 | study-coach | `help` و `review` و `refresh topic:` و `placement test:` و `progress` و `daily plan` و `export cards` | بتربط كل حاجة ببعض: اختبار تحديد مستوى، ومراجعة متباعدة، وترجيع المواضيع المنسية، والتقدم، وتذكير يومي، وتصدير لـ Anki. |

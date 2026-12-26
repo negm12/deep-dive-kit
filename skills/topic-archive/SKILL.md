@@ -38,7 +38,7 @@ Every topic page is a page of the learner's hub site (one multi-file artifact ti
 ## Page sections (same structure and style every time)
 
 0. **Full written explanation (deep, not just main ideas)**: 10-15 sections covering every subtopic at expert depth: why it exists, internal mechanism, exact numbers and definitions, worked examples, figures (SVG), tables, code, history where useful, trade-offs, edge cases, misconceptions, and a FinTech section. A contents row links to each section; each section has its own Listen button.
-1. **Video-style animated lesson**: scenes with Play/Pause, Prev/Next, Restart, speed (0.75x/1x/1.5x), chapter buttons, a progress bar and captions (aria-live) with a Listen button. Each scene animates one idea of the mechanism.
+1. **Video mode (narrated simulation video)**: built as described in the "Video mode" section below: a narrated video whose pictures follow the words, mixing whiteboard drawing, a 3D tour for hardware or system internals, and live code typing.
 2. **Live execution simulator**: the user picks an operation and enters their own values, then watches real code (Java-like) run line by line:
    - code panel with the current line highlighted
    - the data drawn in the topic's natural form (memory cells with index and address, gates, nodes, pages, packets), values that pop when written
@@ -168,6 +168,24 @@ Every page built by this workflow (topic pages, the hub's main page, and any sam
 - **Modern default design**: Inter for Latin text (IBM Plex Sans Arabic for Arabic), a cool off-white ground #f4f6fb with white cards (dark: #0b0f17 with #131a27 cards), ink #0b1220, vivid blue accent #2563eb (dark #7aa7ff), rose for warnings #e11d48, hairline borders #e3e7ef, 20px corner radius, soft shadows, a faint accent glow behind the page header, pill buttons. The palette list is Modern (default), Classic rose, Ocean, Forest, Sand and Mono; style choices use the shared keys `hub-pal`, `hub-mode`, `hub-scale` and `hub-lang`, so every page of the hub looks the same.
 - **Keep the two language controls clearly different**: the **page language** button (globe icon) switches the whole page between English and Arabic. The **practice language** button is labelled "Practice: <language>" and opens a list (English, German, Turkish, French, each also in its own name) with a note that it does not translate the page; choosing one closes the list, shows a toast that explains what changed, and updates visible content right away (the hub's "phrase of the day" practice card, the Language lab, the toolkit and the Tutor). Never leave a selection with no visible effect.
 - Voice uses the practice language's locale (en-US, de-DE, tr-TR, fr-FR) inside Claude and in the browser fallback.
+
+## Video mode: a narrated simulation video on every topic page
+
+The animated lesson is a video the learner plays: a voice reads the script line by line, the caption lights up word by word (karaoke), and the picture shows exactly what is being said at that moment. Each topic gets 3-5 chapters of 2-5 lines, using whichever of these scene kinds fit the content:
+- **Whiteboard (pen drawing)**: SVG paths drawn with `stroke-dashoffset` while a small pen icon rides the tip of the stroke (`getPointAtLength`). Draw the shapes, wires and labels as they are named, then write the values (1/0, numbers, arrows) by hand with the pen. Color state changes as they are said (e.g. a wire turns accent blue for 1, gray for 0). Use for concepts, logic, data structures and flows.
+- **3D tour (inside the machine)**: for hardware, OS and system internals, a three.js scene (cdnjs, pinned version) where the camera flies in from the outside (board, chip, die) to the parts being explained: transistors switching, bits moving along a bus between memory and the ALU, cache lines, packets between servers. Camera keyframes per line, eased; the learner can drag to orbit. If WebGL is not available, show a 2D canvas version of the same scene automatically. Keep the scene light (instanced meshes, no textures) so it runs on phones.
+- **Code typing**: the code is typed character by character with a blinking caret, with syntax colors once a line is complete; then the running line is highlighted, the variables panel fills in as each value is assigned, and the console prints the output.
+
+How it works:
+- The script is data in `content.js`: chapters of lines, each `{en, ar, r(p)}`, where `r(p)` draws the picture for progress p from 0 to 1. To jump anywhere, reset the chapter and replay `r(1)` for every earlier line, then `r(p)` for the current one, so seeking is always correct.
+- One clock drives the video: progress grows with time divided by an estimate of the line's length (about 360 ms per English word, 430 per Arabic word, divided by the speed). While the voice is still speaking, hold progress below 1; when the voice ends, finish the line quickly, pause about 0.4 s, then go to the next line. With no voice (muted, unavailable or refused), the clock alone plays the video with captions.
+- Voice: `tts` inside Claude, one `speak(line, {language, rate})` per line with a generation token so skipped lines never keep talking; pause/resume with the video. Outside Claude, `speechSynthesis` (en-US / ar-EG), using `onboundary` word positions for the karaoke when available.
+- Controls: Play/Pause, Restart, previous/next line, chapter buttons, a clickable progress bar, narration language (English or Arabic, with the other language as a subtitle line), speed (0.75x / 1x / 1.25x), Sound on/off, and Space / arrow keys. The caption area is `aria-live`.
+- Honor `prefers-reduced-motion` (no flicker, no caret blink, instant scene changes) and both themes; 44px controls; works at 360-400px wide.
+- Before delivering, play the whole video in headless Chrome (muted) and look at a screenshot from each chapter, with three.js served locally if the network blocks the CDN.
+- The single-file export includes the video; it loads three.js from the CDN when online and falls back to the 2D version when offline.
+
+A working sample is in this repo at `examples/video-mode-sample/`.
 
 ## Delivering
 
