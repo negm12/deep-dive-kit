@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation video sample</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#2563eb;--rose:#e11d48;--ok:#059669;--soft:#eef2ff;--code:#0f172a;--codeink:#e2e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--card:#121a2e;--ink:#e5e7eb;--muted:#94a3b8;--line:#22304d;--soft:#18223d;--code:#060a16}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 2px}
+.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+.player{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 8px 30px rgba(15,23,42,.08)}
+.stage{position:relative;aspect-ratio:16/10;background:var(--soft);overflow:hidden}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity .5s;pointer-events:none}
+.scene.on{opacity:1;pointer-events:auto}
+.tag{position:absolute;top:10px;left:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;color:var(--accent);z-index:3}
+/* scene 1: whiteboard */
+#board{width:100%;height:100%;background:#fffdf7}
+@media (prefers-color-scheme:dark){#board{background:#151b2c}}
+#board .ink{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#board .wire.hot{stroke:var(--accent)}
+#board .wire.cold{stroke:#9ca3af}
+#board .digit{fill:none;stroke:var(--rose);stroke-width:3.5;stroke-linecap:round}
+#board .lbl{font:600 18px Inter,system-ui,sans-serif;fill:var(--ink);transition:opacity .4s}
+#board #body.glow{fill:rgba(37,99,235,.12)}
+#pen{transition:opacity .3s}
+/* scene 2: 3D */
+#three,#flat{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hint{position:absolute;bottom:8px;right:10px;background:rgba(5,7,15,.7);padding:3px 8px;border-radius:8px;font-size:11px;color:#cbd5e1;z-index:3}
+.legend{position:absolute;bottom:8px;left:10px;background:rgba(5,7,15,.7);padding:3px 8px;border-radius:8px;font-size:11px;color:#cbd5e1;z-index:3;display:flex;gap:10px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+/* scene 3: code */
+.codebox{position:absolute;inset:0;display:grid;grid-template-columns:1fr 150px;background:var(--code);color:var(--codeink);font:14px/1.7 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.editor{padding:42px 14px 14px;overflow:hidden}
+.cl{white-space:pre;border-radius:6px;padding:0 6px;min-height:1.7em}
+.cl.run{background:rgba(37,99,235,.35)}
+.cl .n{color:#475569;margin-right:12px;user-select:none}
+.kw{color:#c084fc}.ty{color:#38bdf8}.op{color:#fb7185}.cm{color:#64748b}.str{color:#86efac}
+.caret{display:inline-block;width:2px;height:1.1em;background:#f8fafc;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.side{border-left:1px solid #1e293b;padding:42px 12px 12px;font-size:13px}
+.side h4{margin:0 0 6px;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.06em;color:#94a3b8;text-transform:uppercase}
+.var{display:flex;justify-content:space-between;background:#111c33;border-radius:8px;padding:4px 8px;margin-bottom:6px;opacity:.25;transition:opacity .3s,background .3s}
+.var.set{opacity:1}.var.pop{background:#1d4ed8}
+.console{margin-top:14px;background:#020617;border-radius:8px;padding:6px 8px;min-height:44px;color:#86efac}
+/* captions */
+.cap{padding:14px 16px 6px;min-height:92px}
+.cap .main{font-size:19px;font-weight:600;line-height:1.45}
+.cap .main span{color:var(--muted);transition:color .15s}
+.cap .main span.said{color:var(--ink)}
+.cap .main span.now{color:var(--accent)}
+.cap .alt{color:var(--muted);font-size:14px;margin-top:4px}
+[dir=rtl]{font-family:"Noto Sans Arabic",Tahoma,sans-serif}
+.bar{height:6px;background:var(--line);margin:0 16px;border-radius:99px;overflow:hidden;cursor:pointer}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--rose))}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px 16px}
+button,select{font:inherit;font-size:14px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;min-width:96px}
+button:focus-visible,select:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:2px}
+.chap{display:flex;gap:6px;padding:0 16px 4px;flex-wrap:wrap}
+.chap button{min-height:36px;font-size:13px;border-radius:999px}
+.chap button.on{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.spacer{flex:1}
+.note{color:var(--muted);font-size:13px;margin:12px 2px}
+@media (max-width:520px){.codebox{grid-template-columns:1fr 110px;font-size:12px}.cap .main{font-size:17px}h1{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.scene{transition:none}.caret{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Simulation video: the AND gate</h1>
+  <p class="sub">A sample of "video mode": narration, a pen that draws what is said, a 3D trip inside the chip, and code typed live.</p>
+
+  <div class="player">
+    <div class="stage" id="stage">
+      <!-- Scene 1 -->
+      <div class="scene on" id="s0">
+        <span class="tag">1 · Whiteboard</span>
+        <svg id="board" viewBox="0 0 400 240" role="img" aria-label="An AND gate being drawn">
+          <path id="wA" class="ink wire" d="M40 80 H150"/>
+          <path id="wB" class="ink wire" d="M40 160 H150"/>
+          <path id="body" class="ink" d="M150 50 V190 H220 A70 70 0 0 0 220 50 Z"/>
+          <path id="wO" class="ink wire" d="M290 120 H372"/>
+          <text id="lA" class="lbl" x="18" y="86">A</text>
+          <text id="lB" class="lbl" x="18" y="166">B</text>
+          <text id="lO" class="lbl" x="318" y="150">OUT</text>
+          <text id="lAnd" class="lbl" x="190" y="126">AND</text>
+          <!-- case 1: A=1 B=0 -> 0 -->
+          <path id="c1a" class="digit" d="M92 50 l6 -5 v26"/>
+          <path id="c1b" class="digit" d="M98 130 a8 12 0 0 1 0 24 a8 12 0 0 1 0 -24"/>
+          <path id="c1o" class="digit" d="M330 92 a8 12 0 0 1 0 24 a8 12 0 0 1 0 -24"/>
+          <!-- case 2: A=1 B=1 -> 1 -->
+          <path id="c2a" class="digit" d="M92 50 l6 -5 v26"/>
+          <path id="c2b" class="digit" d="M92 130 l6 -5 v26"/>
+          <path id="c2o" class="digit" d="M324 97 l6 -5 v26"/>
+          <g id="pen" opacity="0">
+            <g transform="rotate(-35)">
+              <rect x="-3.5" y="-34" width="7" height="26" rx="2" fill="#2563eb"/>
+              <rect x="-3.5" y="-38" width="7" height="6" rx="2" fill="#e11d48"/>
+              <path d="M-3.5 -8 L0 0 L3.5 -8 Z" fill="#f5d0a9"/>
+              <path d="M-1 -2.5 L0 0 L1 -2.5 Z" fill="#111827"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <!-- Scene 2 -->
+      <div class="scene" id="s1" style="background:#05070f">
+        <span class="tag">2 · Inside the chip (3D)</span>
+        <canvas id="three"></canvas>
+        <canvas id="flat" hidden></canvas>
+        <div class="legend"><span><i style="background:#60a5fa"></i>1 (high voltage)</span><span><i style="background:#475569"></i>0 (low)</span></div>
+        <span class="hint" id="dragHint">Drag to look around</span>
+      </div>
+      <!-- Scene 3 -->
+      <div class="scene" id="s2">
+        <span class="tag">3 · Code</span>
+        <div class="codebox">
+          <div class="editor" id="editor"></div>
+          <div class="side">
+            <h4>Variables</h4>
+            <div class="var" id="va"><span>a</span><b>true</b></div>
+            <div class="var" id="vb"><span>b</span><b>true</b></div>
+            <div class="var" id="vo"><span>out</span><b>true</b></div>
+            <h4 style="margin-top:12px">Console</h4>
+            <div class="console" id="console"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cap" aria-live="polite">
+      <div class="main" id="capMain"></div>
+      <div class="alt" id="capAlt"></div>
+    </div>
+    <div class="bar" id="bar" title="Progress"><i id="barFill"></i></div>
+    <div class="controls">
+      <button class="primary" id="play">▶ Play</button>
+      <button id="restart" aria-label="Restart">↺</button>
+      <button id="prev" aria-label="Previous line">⏮</button>
+      <button id="next" aria-label="Next line">⏭</button>
+      <span class="spacer"></span>
+      <select id="lang" aria-label="Narration language"><option value="en">🔊 English</option><option value="ar">🔊 العربية</option></select>
+      <select id="rate" aria-label="Speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select>
+      <button id="mute" aria-label="Sound on or off">🔈 Sound</button>
+    </div>
+    <div class="chap" id="chap"></div>
+  </div>
+  <p class="note" id="note">Press Play. The voice reads each line; the drawing, the 3D camera and the typing follow the words.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Scene 1: whiteboard helpers ---------- */
+const lenOf={};
+function L(id){if(lenOf[id]==null){const el=$(id);let l=0;try{l=el.getTotalLength()}catch(e){}lenOf[id]=l||300;el.style.strokeDasharray=lenOf[id];}return lenOf[id];}
+function draw(ids,p){ // draw paths one after another over progress p
+  const total=ids.reduce((s,id)=>s+L(id),0);let acc=0,tip=null;
+  for(const id of ids){const l=L(id),el=$(id);const local=Math.max(0,Math.min(1,(p*total-acc)/l));
+    el.style.strokeDashoffset=l*(1-local);el.style.opacity=local>0?1:0;
+    if(local>0&&local<1&&!tip){try{tip=el.getPointAtLength(l*local)}catch(e){}}acc+=l;}
+  return tip;
+}
+function hide(ids){ids.forEach(id=>{L(id);$(id).style.opacity=0;});}
+function show(id,on){$(id).style.opacity=on?1:0;}
+function pen(tip){const g=$("pen");if(tip){g.setAttribute("transform","translate("+tip.x+" "+tip.y+")");g.setAttribute("opacity",1);}else g.setAttribute("opacity",0);}
+function wires(a,b,o){[["wA",a],["wB",b],["wO",o]].forEach(([id,v])=>{const el=$(id);el.classList.toggle("hot",v===1);el.classList.toggle("cold",v===0);});}
+function s1reset(){hide(["wA","wB","body","wO","c1a","c1b","c1o","c2a","c2b","c2o"]);["lA","lB","lO","lAnd"].forEach(i=>show(i,0));wires(null,null,null);$("body").classList.remove("glow");pen(null);}
+
+/* ---------- Scene 3: code helpers ---------- */
+const CODE=[
+ {t:'boolean a = true;',h:'<span class="ty">boolean</span> a <span class="op">=</span> <span class="kw">true</span>;'},
+ {t:'boolean b = true;',h:'<span class="ty">boolean</span> b <span class="op">=</span> <span class="kw">true</span>;'},
+ {t:'boolean out = a && b;',h:'<span class="ty">boolean</span> out <span class="op">=</span> a <span class="op">&amp;&amp;</span> b;'},
+ {t:'System.out.println(out); // true',h:'<span class="ty">System</span>.out.println(out); <span class="cm">// true</span>'}
+];
+const ed=$("editor");
+CODE.forEach((c,i)=>{const d=document.createElement("div");d.className="cl";d.id="cl"+i;ed.appendChild(d);});
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function typeLine(i,p){const d=$("cl"+i),c=CODE[i];const n=Math.round(c.t.length*Math.min(1,p));
+  const body=n>=c.t.length?c.h:esc(c.t.slice(0,n));d.innerHTML='<span class="n">'+(i+1)+'</span>'+body+(n<c.t.length&&p>0?'<span class="caret"></span>':'');}
+function s3reset(){CODE.forEach((c,i)=>{$("cl"+i).innerHTML='<span class="n">'+(i+1)+'</span>';$("cl"+i).classList.remove("run");});["va","vb","vo"].forEach(v=>$(v).classList.remove("set","pop"));$("console").textContent="";}
+function runLine(i){CODE.forEach((c,k)=>$("cl"+k).classList.toggle("run",k===i));}
+function setVar(id,on,pop){$(id).classList.toggle("set",on);$(id).classList.toggle("pop",!!pop);}
+
+/* ---------- Scene 2: 3D ---------- */
+const S3D={ok:false,p:0,line:0};
+(function init3D(){
+  const cv=$("three");let gl=null;
+  try{gl=window.THREE&&(cv.getContext("webgl")||cv.getContext("experimental-webgl"));}catch(e){}
+  if(!gl){cv.hidden=true;$("flat").hidden=false;$("dragHint").hidden=true;return;}
+  const T=THREE,r=new T.WebGLRenderer({canvas:cv,antialias:true});
+  r.setPixelRatio(Math.min(2,devicePixelRatio||1));
+  const scene=new T.Scene();scene.background=new T.Color(0x05070f);scene.fog=new T.Fog(0x05070f,18,40);
+  const cam=new T.PerspectiveCamera(50,1.6,0.05,100);
+  scene.add(new T.AmbientLight(0x8899bb,0.7));const dl=new T.DirectionalLight(0xffffff,0.9);dl.position.set(4,10,6);scene.add(dl);
+  const world=new T.Group();scene.add(world);
+  // board + package
+  const board=new T.Mesh(new T.BoxGeometry(16,0.2,11),new T.MeshStandardMaterial({color:0x0f3d2e,roughness:.8}));board.position.y=-0.35;world.add(board);
+  const pkg=new T.Mesh(new T.BoxGeometry(6,0.4,6),new T.MeshStandardMaterial({color:0x1f2937,roughness:.5,metalness:.3}));world.add(pkg);
+  const die=new T.Mesh(new T.BoxGeometry(4.2,0.06,4.2),new T.MeshStandardMaterial({color:0x334155,metalness:.6,roughness:.3}));die.position.y=0.23;world.add(die);
+  // pins
+  const pinG=new T.BoxGeometry(0.12,0.08,0.5),pinM=new T.MeshStandardMaterial({color:0xd4af37,metalness:.9,roughness:.3});
+  for(let i=0;i<12;i++){const x=-2.75+i*0.5;[[x,-3.2,0],[x,3.2,0]].forEach(([a,b])=>{const m=new T.Mesh(pinG,pinM);m.position.set(a,-0.1,b);world.add(m);});
+    [[-3.2,x],[3.2,x]].forEach(([a,b])=>{const m=new T.Mesh(pinG,pinM);m.rotation.y=Math.PI/2;m.position.set(a,-0.1,b);world.add(m);});}
+  // transistors: instanced grid on the die
+  const N=24,tg=new T.BoxGeometry(0.11,0.08,0.11),tm=new T.MeshStandardMaterial({color:0xffffff,emissive:0x0b1530,roughness:.4});
+  const inst=new T.InstancedMesh(tg,tm,N*N);const mtx=new T.Matrix4();const col=new T.Color();
+  let k=0;for(let i=0;i<N;i++)for(let j=0;j<N;j++){mtx.makeTranslation(-1.85+i*0.161,0.3,-1.85+j*0.161);inst.setMatrixAt(k,mtx);inst.setColorAt(k,col.set(0x475569));k++;}
+  world.add(inst);
+  // RAM and ALU blocks on the die, with a bus between them
+  const ram=new T.Mesh(new T.BoxGeometry(0.9,0.25,1.6),new T.MeshStandardMaterial({color:0x7c3aed,emissive:0x2e1065}));ram.position.set(-1.35,0.42,0);world.add(ram);
+  const alu=new T.Mesh(new T.BoxGeometry(0.9,0.25,1.6),new T.MeshStandardMaterial({color:0xe11d48,emissive:0x4c0519}));alu.position.set(1.35,0.42,0);world.add(alu);
+  const busM=new T.MeshStandardMaterial({color:0x94a3b8,metalness:.8,roughness:.2});
+  const lanes=[-0.5,-0.17,0.17,0.5];
+  lanes.forEach(z=>{const b=new T.Mesh(new T.BoxGeometry(1.8,0.03,0.04),busM);b.position.set(0,0.36,z);world.add(b);});
+  // electrons (bits) on the bus
+  const eG=new T.SphereGeometry(0.06,12,12),bits=[];
+  for(let i=0;i<16;i++){const one=Math.random()<.6;const m=new T.Mesh(eG,new T.MeshBasicMaterial({color:one?0x60a5fa:0x475569}));m.userData={lane:lanes[i%4],off:Math.random()};m.visible=false;world.add(m);bits.push(m);}
+  const glow=new T.PointLight(0x60a5fa,0,3);glow.position.set(0,0.8,0);world.add(glow);
+  // drag to orbit
+  let yaw=0,drag=null;cv.addEventListener("pointerdown",e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener("pointermove",e=>{if(drag!=null){yaw+=(e.clientX-drag)*0.008;drag=e.clientX;}});
+  ["pointerup","pointercancel"].forEach(t=>cv.addEventListener(t,()=>drag=null));
+  function size(){const w=cv.clientWidth||640,h=cv.clientHeight||400;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+  addEventListener("resize",size);
+  const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  // camera keyframes per line: [from,to] positions and look-at
+  const K=[[[0,14,15],[0,4.2,5.2]],[[0,4.2,5.2],[0.6,1.6,2.0]],[[0.6,1.6,2.0],[0.3,2.1,2.5]]];
+  let last=0,flip=0;
+  S3D.ok=true;
+  S3D.frame=function(now){
+    if(!$("s1").classList.contains("on"))return;
+    size();const t=now/1000,ln=Math.min(2,S3D.line),p=ease(Math.min(1,S3D.p));
+    const [a,b]=K[ln];const pos=[lerp(a[0],b[0],p),lerp(a[1],b[1],p),lerp(a[2],b[2],p)];
+    const R=Math.hypot(pos[0],pos[2]),ang=Math.atan2(pos[0],pos[2])+yaw;
+    cam.position.set(Math.sin(ang)*R,pos[1],Math.cos(ang)*R);cam.lookAt(0,0.3,0);
+    // transistors switch from line 2 on
+    if(ln>=1&&now-last>90&&!reduce){last=now;for(let i=0;i<40;i++){inst.setColorAt((Math.random()*N*N)|0,col.set(Math.random()<.5?0x60a5fa:0x475569));}inst.instanceColor.needsUpdate=true;}
+    // bits travel RAM -> ALU on line 3
+    const showBits=ln>=2;glow.intensity=showBits?1.2+Math.sin(t*6)*.4:0;
+    bits.forEach(m=>{m.visible=showBits;if(showBits){const u=(m.userData.off+t*0.35)%1;m.position.set(-0.9+u*1.8,0.42,m.userData.lane);}});
+    r.render(scene,cam);
+  };
+})();
+// 2D fallback when WebGL is not available
+const flat={draw(now){const cv=$("flat");if(cv.hidden||!$("s1").classList.contains("on"))return;
+  const w=cv.clientWidth||640,h=cv.clientHeight||400,dpr=Math.min(2,devicePixelRatio||1);if(cv.width!==w*dpr){cv.width=w*dpr;cv.height=h*dpr;}
+  const c=cv.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle="#05070f";c.fillRect(0,0,w,h);
+  const z=1+Math.min(1,S3D.p)*(S3D.line>=1?1.8:0.8)+S3D.line*0.4,cx=w/2,cy=h/2,s=Math.min(w,h)*0.32*z;
+  c.fillStyle="#1f2937";c.fillRect(cx-s,cy-s,2*s,2*s);const n=16,g=2*s/n;
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){const on=S3D.line>=1&&((i*7+j*13+((now/120)|0))%5===0);c.fillStyle=on?"#60a5fa":"#475569";c.fillRect(cx-s+i*g+g*.3,cy-s+j*g+g*.3,g*.4,g*.4);}
+  if(S3D.line>=2){c.fillStyle="#7c3aed";c.fillRect(cx-s*.95,cy-s*.4,s*.35,s*.8);c.fillStyle="#e11d48";c.fillRect(cx+s*.6,cy-s*.4,s*.35,s*.8);
+    for(let i=0;i<10;i++){const u=((i/10)+now/2500)%1;c.fillStyle=i%3?"#60a5fa":"#94a3b8";c.beginPath();c.arc(cx-s*.6+u*s*1.2,cy-s*.3+(i%4)*s*.2,4,0,7);c.fill();}}
+}};
+
+/* ---------- The script: scenes and narration lines ---------- */
+const SCENES=[
+ {name:"Whiteboard",lines:[
+  {en:"This is an AND gate. It has two inputs, A and B.",ar:"دي بوابة AND. ليها دخلين، A و B.",
+   r(p){const tip=draw(["wA","wB","body"],p);pen(tip);show("lA",p>.1);show("lB",p>.35);show("lAnd",p>.9);}},
+  {en:"The output wire, on the right, carries the result.",ar:"السلك اللي على اليمين هو المخرج، وبيشيل النتيجة.",
+   r(p){pen(draw(["wO"],Math.min(1,p*1.4)));show("lO",p>.6);}},
+  {en:"If A is one and B is zero, the output stays zero.",ar:"لو A بواحد و B بصفر، المخرج بيفضل صفر.",
+   r(p){hide(["c2a","c2b","c2o"]);$("body").classList.remove("glow");pen(draw(["c1a","c1b","c1o"],p));wires(p>.3?1:null,p>.6?0:null,p>.9?0:null);}},
+  {en:"Only when both inputs are one does the output become one.",ar:"المخرج بيبقى واحد بس لما الدخلين الاتنين يبقوا واحد.",
+   r(p){hide(["c1a","c1b","c1o"]);pen(draw(["c2a","c2b","c2o"],p));wires(p>.3?1:null,p>.6?1:null,p>.9?1:null);$("body").classList.toggle("glow",p>.9);}}
+ ]},
+ {name:"Inside the chip",lines:[
+  {en:"Now let's fly inside the processor chip on the motherboard.",ar:"دلوقتي يلا ندخل جوه شريحة المعالج اللي على اللوحة الأم.",r(p){S3D.line=0;S3D.p=p;}},
+  {en:"Billions of tiny switches, called transistors, flip on and off. Each AND gate is built from a few of them.",ar:"فيه مليارات من المفاتيح الصغيرة اسمها ترانزستورات، بتفتح وتقفل. كل بوابة AND معمولة من كام واحد منهم.",r(p){S3D.line=1;S3D.p=p;}},
+  {en:"Bits race along the bus from memory to the ALU: blue is one, gray is zero.",ar:"البتات بتجري على الـ bus من الذاكرة للـ ALU: الأزرق واحد، والرمادي صفر.",r(p){S3D.line=2;S3D.p=p;}}
+ ]},
+ {name:"Code",lines:[
+  {en:"In Java, we start with two inputs, a and b, both true.",ar:"في Java، بنبدأ بدخلين a و b، الاتنين true.",
+   r(p){typeLine(0,Math.min(1,p*2));typeLine(1,Math.max(0,p*2-1));runLine(p<.5?0:1);setVar("va",p>.45,p>.45&&p<.6);setVar("vb",p>.95,p>.95);}},
+  {en:"The double ampersand is the AND operator, so out is true only when both are true.",ar:"علامة && هي عامل AND، يعني out بتبقى true بس لما الاتنين يبقوا true.",
+   r(p){typeLine(2,Math.min(1,p*1.3));runLine(2);setVar("vo",p>.8,p>.8);}},
+  {en:"We print it, and the console shows true.",ar:"بنطبعها، والكونسول بيطلع true.",
+   r(p){typeLine(3,Math.min(1,p*1.4));runLine(3);$("console").textContent=p>.85?"true":"";}}
+ ]}
+];
+const FLAT=[];SCENES.forEach((s,si)=>s.lines.forEach((l,li)=>FLAT.push({si,li,l})));
+const resets=[s1reset,()=>{S3D.line=0;S3D.p=0;},s3reset];
+
+/* ---------- Player state ---------- */
+let idx=0,p=0,playing=false,lang="en",rate=1,muted=false,gen=0,speakingDone=true,usingAudio=false,wordAt=-1;
+let tts=null,synth=("speechSynthesis" in window)?speechSynthesis:null;
+const est=l=>((l[lang]||l.en).split(/\s+/).length*(lang==="ar"?430:360)+500);
+
+function apply(){ // rebuild the whole picture deterministically for (idx,p)
+  const cur=FLAT[idx];
+  SCENES.forEach((s,si)=>$("s"+si).classList.toggle("on",si===cur.si));
+  resets[cur.si]();
+  FLAT.forEach((f,i)=>{if(f.si===cur.si&&i<idx)f.l.r(1);});
+  cur.l.r(p);
+  if(cur.si!==0)pen(null);
+  if(p>=1&&cur.si===0)pen(null);
+  $("barFill").style.width=((idx+Math.min(1,p))/FLAT.length*100)+"%";
+  [...$("chap").children].forEach((b,i)=>b.classList.toggle("on",i===cur.si));
+}
+function caption(){
+  const l=FLAT[idx].l,main=$("capMain"),alt=$("capAlt");
+  const txt=lang==="ar"?l.ar:l.en,other=lang==="ar"?l.en:l.ar;
+  main.dir=lang==="ar"?"rtl":"ltr";alt.dir=lang==="ar"?"ltr":"rtl";
+  main.textContent="";txt.split(/\s+/).forEach((w,i)=>{const s=document.createElement("span");s.textContent=w+" ";main.appendChild(s);});
+  alt.textContent=other;karaoke(-1);
+}
+function karaoke(n){[...$("capMain").children].forEach((s,i)=>{s.classList.toggle("said",i<n);s.classList.toggle("now",i===n);});}
+
+function speakLine(){
+  const l=FLAT[idx].l,txt=lang==="ar"?l.ar:l.en,my=++gen;
+  speakingDone=true;usingAudio=false;wordAt=-1;
+  if(muted)return;
+  if(tts){speakingDone=false;usingAudio=true;
+    tts.speak(txt,{language:lang,rate}).then(()=>{if(my===gen)speakingDone=true;}).catch(e=>{if(my!==gen)return;speakingDone=true;usingAudio=false;
+      if(e&&e.code==="not_granted"){tts=null;}else if(e&&e.code==="rate_limited"){$("note").textContent="Voice is busy for a moment; the video keeps going with captions.";}});
+    return;}
+  if(synth){try{synth.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=lang==="ar"?"ar-EG":"en-US";u.rate=rate;
+    u.onboundary=ev=>{if(my!==gen||ev.name==="sentence")return;wordAt=txt.slice(0,ev.charIndex).split(/\s+/).filter(Boolean).length;};
+    u.onend=u.onerror=()=>{if(my===gen)speakingDone=true;};speakingDone=false;usingAudio=true;synth.speak(u);}catch(e){speakingDone=true;usingAudio=false;}}
+}
+function stopAudio(){gen++;try{tts&&tts.stop();}catch(e){}try{synth&&synth.cancel();}catch(e){}speakingDone=true;}
+
+function goto(i,start){idx=Math.max(0,Math.min(FLAT.length-1,i));p=0;stopAudio();caption();apply();if(playing&&start!==false)speakLine();}
+function setPlaying(on){playing=on;$("play").textContent=on?"❚❚ Pause":"▶ Play";
+  if(on){if(p===0||speakingDone&&p<1){speakLine();}else{try{tts&&tts.resume();}catch(e){}try{synth&&synth.resume();}catch(e){}}}
+  else{try{tts&&tts.pause();}catch(e){}try{synth&&synth.pause();}catch(e){}}}
+
+let lastT=performance.now(),hold=0;
+function loop(now){
+  const dt=Math.min(100,now-lastT);lastT=now;
+  if(playing){
+    const l=FLAT[idx].l,E=est(l);
+    p+=dt*rate/E;
+    if(usingAudio&&!speakingDone)p=Math.min(p,.97);
+    if(usingAudio&&speakingDone&&p<1)p=Math.min(1,p+dt/250);
+    const words=$("capMain").children.length;
+    karaoke(wordAt>=0?wordAt:Math.min(words-1,Math.floor(Math.min(1,p)*words)));
+    if(p>=1){p=1;karaoke(words);hold+=dt;
+      if(hold>450){hold=0;if(idx<FLAT.length-1){goto(idx+1);}else{setPlaying(false);$("note").textContent="Done. Press ↺ to watch again, or tap a chapter.";}}}
+    apply();
+  }
+  if(S3D.ok&&S3D.frame)S3D.frame(now);else flat.draw(now);
+  requestAnimationFrame(loop);
+}
+
+/* ---------- Controls ---------- */
+SCENES.forEach((s,si)=>{const b=document.createElement("button");b.textContent=(si+1)+". "+s.name;b.onclick=()=>goto(FLAT.findIndex(f=>f.si===si));$("chap").appendChild(b);});
+$("play").onclick=()=>{if(!playing&&idx===FLAT.length-1&&p>=1)goto(0,false);setPlaying(!playing);};
+$("restart").onclick=()=>goto(0);
+$("prev").onclick=()=>goto(idx-1);
+$("next").onclick=()=>goto(idx+1);
+$("lang").onchange=e=>{lang=e.target.value;goto(idx);};
+$("rate").onchange=e=>{rate=+e.target.value;try{tts&&tts.setRate(rate);}catch(er){}if(!tts&&synth&&playing)goto(idx);};
+$("mute").onclick=()=>{muted=!muted;$("mute").textContent=muted?"🔇 Muted":"🔈 Sound";if(muted)stopAudio();else if(playing)speakLine();};
+$("bar").onclick=e=>{const r=e.currentTarget.getBoundingClientRect();goto(Math.floor((e.clientX-r.left)/r.width*FLAT.length));};
+addEventListener("keydown",e=>{if(e.target.tagName==="SELECT")return;if(e.key===" "){e.preventDefault();$("play").click();}else if(e.key==="ArrowRight")$("next").click();else if(e.key==="ArrowLeft")$("prev").click();});
+
+caption();apply();requestAnimationFrame(loop);
+if(window.claude&&claude.use){claude.use("tts").then(t=>{tts=t||null;}).catch(()=>{});}
+})();
+</script>
+</body>
+</html>

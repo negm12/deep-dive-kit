@@ -2,7 +2,7 @@
 
 **A Claude skills workflow that takes you from "I want to learn X" to deep mastery: a full roadmap, chat lessons from first principles, interactive pages you keep, interview prep and spaced review. It also helps you learn a language while you study.**
 
-[العربية](README.ar.md) · [Install](INSTALL.md) · [Sample hub](examples/learning-hub) · [Offline sample (one HTML file)](examples/Computer-fundamentals-learning-hub-offline.html)
+[العربية](README.ar.md) · [Install](INSTALL.md) · [Sample hub](examples/learning-hub) · [Offline sample (one HTML file)](examples/Computer-fundamentals-learning-hub-offline.html) · [Video mode sample](examples/video-mode-sample)
 
 ![Learning hub dashboard](docs/hub-dashboard.png)
 
@@ -59,7 +59,8 @@ See [INSTALL.md](INSTALL.md). In short: download the `.skill` files from [`dist/
 skills/        the six skills (SKILL.md each)
 dist/          ready-to-install .skill files
 templates/     shared page parts: features bar, toolkit, Tutor, site export, fallbacks, styles
-examples/      a complete sample learning hub and its offline single-file version
+examples/      a complete sample learning hub, its offline single-file version,
+               and a video mode sample (narrated whiteboard, 3D chip tour, live code typing)
 docs/          screenshots
 .claude-plugin/ plugin and marketplace files for Claude Code
 ```

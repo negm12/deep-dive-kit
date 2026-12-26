@@ -4,7 +4,7 @@
 
 **مجموعة skills لـ Claude بتاخدك من "عايز أتعلم X" لحد الإتقان: خريطة كاملة، ودروس في الشات من الأساس، وصفحات تفاعلية بتحتفظ بيها، وتحضير للإنترفيو، ومراجعة متباعدة. وكمان بتساعدك تتعلم لغة وإنت بتذاكر.**
 
-[English](README.md) · [التثبيت](INSTALL.md) · [مثال الـ hub](examples/learning-hub) · [المثال كملف HTML واحد](examples/Computer-fundamentals-learning-hub-offline.html)
+[English](README.md) · [التثبيت](INSTALL.md) · [مثال الـ hub](examples/learning-hub) · [المثال كملف HTML واحد](examples/Computer-fundamentals-learning-hub-offline.html) · [مثال وضع الفيديو](examples/video-mode-sample)
 
 ## بتشتغل إزاي
 
